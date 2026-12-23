@@ -147,7 +147,7 @@ kags-drift/
 ### Clone the Repository
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone https://github.com/Yuvasri-S-M/KAGS-DRIFT
 cd kags-drift
 ```
 
