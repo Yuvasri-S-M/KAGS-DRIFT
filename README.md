@@ -2,7 +2,7 @@
 
 ### Real-Time Behavioural Drift Detection for Banking Account Takeover
 
-<img width="490" height="241" alt="KAGS-DRIFT overview" src="https://github.com/user-attachments/assets/5907643f-3daf-4c91-befb-fdddde9b0c37" />
+<img width="1005" height="509" alt="image" src="https://github.com/user-attachments/assets/3537616e-afb6-43e4-8ae9-b460366e4c63" />
 
 <p align="center">A machine learning research prototype for identifying suspicious behavioural changes in banking sessions and detecting potential account takeover activity.</p>
 
@@ -34,13 +34,7 @@ Account takeover (ATO) fraud rarely looks like one strange event. A patient atta
 
 The baseline is built during a warm-up of 30 days or at least 10 sessions.
 
-## 3. System Architecture
-
-<img width="477" height="142" alt="KAGS-DRIFT architecture" src="https://github.com/user-attachments/assets/46ea75f1-517a-45a5-9b8b-235ba0e277db" />
-
-*Figure: Overall architecture of the KAGS-DRIFT system.*
-
-## 4. Detection Scenarios
+## 3. Detection Scenarios
 
 | Scenario | Description |
 |---|---|
@@ -48,49 +42,30 @@ The baseline is built during a warm-up of 30 days or at least 10 sessions.
 | Mule | New-account monitoring for mule-like behaviour. |
 | Maker-Checker / Pair | Drift in approver pairs, such as rubber-stamping or credential sharing. |
 
-## 6. Dashboard and Replay Analysis
+## 4. Dashboard and Replay Analysis
 
-<img width="490" height="353" alt="Replay dashboard" src="https://github.com/user-attachments/assets/5e4e04a0-6791-4d26-b26c-669a4ae521df" />
+<img width="1005" height="599" alt="image" src="https://github.com/user-attachments/assets/13cc852e-e981-444d-b315-6ec827ed1081" />
+
 
 The replay streams a simulated 150-customer bank in time order. The dashboard shows case files, alert reasons, attack types, model metrics and architecture.
 
-## 7. Model Evaluation
+## 5. Model Evaluation
+<img width="1005" height="626" alt="image" src="https://github.com/user-attachments/assets/f14767b6-3b4c-45b7-9181-b56297562121" />
 
-<img width="601" height="301" alt="Feature configuration comparison" src="https://github.com/user-attachments/assets/9c80411d-ef04-4261-be81-ca51b066998c" />
+## Results
 
-### Saved retail model (seed 7, 122 simulated test clients)
+Saved retail model, 122 simulated test clients:
 
 | Metric | Value |
 |---|---|
 | ROC-AUC (session level) | 0.924 |
-| PR-AUC (session level) | 0.708 |
-| Accuracy (client level) | 0.787 |
 | Precision (client level) | 0.737 |
 | Recall before cash-out | 0.636 |
-| F1 score | 0.683 |
 | False-alarm rate | 12.8% (target 5%) |
 
-| Takeover type | Detected before cash-out |
-|---|---|
-| Adaptive | 16 / 16 |
-| Slow | 11 / 16 |
-| Abrupt | 1 / 12 |
+Detected before cash-out: adaptive 16/16, slow 11/16, abrupt 1/12.
 
-### Dashboard replay (seed 21, 150 customers)
-
-- 62.5% of takeovers (35 of 56) stopped before cash-out.
-- Median warning of 12.8 days.
-- False-alarm rate of 7.4% (7 of 94 genuine customers).
-
-### ROC-AUC across domains
-
-| Domain | CERT-trained, adapted | EWMA baseline | Own-data model |
-|---|---|---|---|
-| Retail | 0.762 | 0.739 | 0.863 |
-| Mule | 0.713 | 0.612 | 0.816 |
-| Pair | 0.834 | 0.736 | 0.851 |
-
-## 8. Behavioural Feature Analysis
+## 6. Behavioural Feature Analysis
 
 ### Feature Importance
 
@@ -102,16 +77,14 @@ The strongest features in the saved model are the precursor ratio, the largest c
 
 <img width="482" height="408" alt="Behavioural drift over time" src="https://github.com/user-attachments/assets/b5d264c0-24b2-4328-92a2-9942596d1043" />
 
-## 9. Trained Model Artifacts
+## 7. Trained Model Artifacts
 
 | File | Description |
 |---|---|
 | `models/gbm.joblib` | Saved HistGradientBoosting model |
 | `models/gbm_ensemble.joblib` | Saved weighted ensemble (HistGradientBoosting, Random Forest, Gradient Boosting, Logistic Regression, Decision Tree) |
 
-<img width="287" height="196" alt="Saved model files" src="https://github.com/user-attachments/assets/7b385f93-6e98-4848-907c-43c9636af8ad" />
-
-## 10. API
+## 8. API
 
 The FastAPI service requires an `X-API-Key` header on `/v1` routes, which also accept `?domain=retail|mule|pair`.
 
@@ -124,7 +97,7 @@ The FastAPI service requires an `X-API-Key` header on `/v1` routes, which also a
 | GET | `/v1/schema` | View the input schema |
 | GET | `/health` | Health check |
 
-## 11. Technology Stack
+## 9. Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -165,7 +138,7 @@ kags-drift/
 └── README.md
 ```
 
-## 13. Installation and Setup
+## 10. Installation and Setup
 
 ### Prerequisites
 
