@@ -1,0 +1,169 @@
+detector,episode,n,detect_before_cashout,median_delay_days,median_lead_days,seed
+zdist (3-session mean),takeover_abrupt,8,0.0,,,7
+zdist (3-session mean),takeover_adaptive,9,0.0,,,7
+zdist (3-session mean),takeover_coupling,15,0.0,,,7
+zdist (3-session mean),takeover_slow,8,0.75,17.31970133905071,2.068948283400829,7
+EWMA(distance),takeover_abrupt,8,0.0,,,7
+EWMA(distance),takeover_adaptive,9,0.0,,,7
+EWMA(distance),takeover_coupling,15,0.0,,,7
+EWMA(distance),takeover_slow,8,0.5,14.839160581041623,1.9928989908125416,7
+CUSUM(distance),takeover_abrupt,8,0.0,,,7
+CUSUM(distance),takeover_adaptive,9,0.0,,,7
+CUSUM(distance),takeover_coupling,15,0.0,,,7
+CUSUM(distance),takeover_slow,8,0.0,,,7
+Rule (2 action channels),takeover_abrupt,8,0.125,1.5547189276976212,0.5275160532472114,7
+Rule (2 action channels),takeover_adaptive,9,0.1111111111111111,22.01075862287541,11.993865861049072,7
+Rule (2 action channels),takeover_coupling,15,0.0,,,7
+Rule (2 action channels),takeover_slow,8,0.75,11.769262761154714,3.9391475624224768,7
+IsolationForest,takeover_abrupt,8,0.125,1.8067342777648177,0.97088062931941,7
+IsolationForest,takeover_adaptive,9,0.1111111111111111,22.00977612180519,5.195181941397678,7
+IsolationForest,takeover_coupling,15,0.0,,,7
+IsolationForest,takeover_slow,8,0.625,16.477702189055307,4.254608143864118,7
+Circulation alone (label-free),takeover_abrupt,8,0.0,,,7
+Circulation alone (label-free),takeover_adaptive,9,0.0,,,7
+Circulation alone (label-free),takeover_coupling,15,0.0,,,7
+Circulation alone (label-free),takeover_slow,8,0.0,,,7
+Phase-field radius alone (label-free),takeover_abrupt,8,0.125,2.483396037763427,0.294218869320801,7
+Phase-field radius alone (label-free),takeover_adaptive,9,0.0,,,7
+Phase-field radius alone (label-free),takeover_coupling,15,0.0,,,7
+Phase-field radius alone (label-free),takeover_slow,8,0.375,16.56848619724545,3.0541856738737465,7
+GBM static,takeover_abrupt,8,0.125,2.483396037763427,0.294218869320801,7
+GBM static,takeover_adaptive,9,1.0,19.33184083832576,9.713989206357963,7
+GBM static,takeover_coupling,15,0.0,,,7
+GBM static,takeover_slow,8,0.625,11.74414945334118,9.069662670702016,7
+GBM static+vel/acc,takeover_abrupt,8,0.0,,,7
+GBM static+vel/acc,takeover_adaptive,9,1.0,17.412031542484584,12.616959118546331,7
+GBM static+vel/acc,takeover_coupling,15,0.0,,,7
+GBM static+vel/acc,takeover_slow,8,0.5,13.1074866301364,7.590930107330294,7
+GBM full kinematic,takeover_abrupt,8,0.0,,,7
+GBM full kinematic,takeover_adaptive,9,1.0,16.799308104411182,12.616959118546331,7
+GBM full kinematic,takeover_coupling,15,0.0,,,7
+GBM full kinematic,takeover_slow,8,0.5,13.219447744944269,9.16157197250827,7
+GBM full + creep guard,takeover_abrupt,8,0.125,2.2976381590402326,0.4799767480439953,7
+GBM full + creep guard,takeover_adaptive,9,1.0,16.680150077640178,13.718976173991932,7
+GBM full + creep guard,takeover_coupling,15,0.0,,,7
+GBM full + creep guard,takeover_slow,8,0.375,11.828169925659836,9.069662670702016,7
+GBM + phase-field (NEHPFI),takeover_abrupt,8,0.25,1.8013673003890815,0.6285576436254487,7
+GBM + phase-field (NEHPFI),takeover_adaptive,9,1.0,16.680150077640178,14.041266327097588,7
+GBM + phase-field (NEHPFI),takeover_coupling,15,0.0,,,7
+GBM + phase-field (NEHPFI),takeover_slow,8,0.5,12.531463679063693,7.71673344314592,7
+GBM + circulation,takeover_abrupt,8,0.125,1.5547189276976212,0.5275160532472114,7
+GBM + circulation,takeover_adaptive,9,1.0,16.056207091649526,12.709821881145643,7
+GBM + circulation,takeover_coupling,15,0.2666666666666666,21.814955848734638,6.473213142003317,7
+GBM + circulation,takeover_slow,8,0.5,12.270767147373988,9.563916196689329,7
+GBM v3 (+ phase-field + circulation),takeover_abrupt,8,0.25,1.8013673003890815,0.6285576436254487,7
+GBM v3 (+ phase-field + circulation),takeover_adaptive,9,1.0,16.346656454445537,13.37442404404706,7
+GBM v3 (+ phase-field + circulation),takeover_coupling,15,0.3333333333333333,23.816534551936257,4.577679386782307,7
+GBM v3 (+ phase-field + circulation),takeover_slow,8,0.375,11.370737895913138,9.069662670702016,7
+zdist (3-session mean),takeover_abrupt,6,0.0,,,8
+zdist (3-session mean),takeover_adaptive,10,0.0,,,8
+zdist (3-session mean),takeover_coupling,11,0.0,,,8
+zdist (3-session mean),takeover_slow,9,0.2222222222222222,11.122296294067503,1.3736350650515092,8
+EWMA(distance),takeover_abrupt,6,0.0,,,8
+EWMA(distance),takeover_adaptive,10,0.0,,,8
+EWMA(distance),takeover_coupling,11,0.0,,,8
+EWMA(distance),takeover_slow,9,0.1111111111111111,13.574911624451332,0.191925569774412,8
+CUSUM(distance),takeover_abrupt,6,0.0,,,8
+CUSUM(distance),takeover_adaptive,10,0.0,,,8
+CUSUM(distance),takeover_coupling,11,0.0,,,8
+CUSUM(distance),takeover_slow,9,0.0,,,8
+Rule (2 action channels),takeover_abrupt,6,0.1666666666666666,2.6535650870802243,1.218068831163805,8
+Rule (2 action channels),takeover_adaptive,10,0.2,26.507132654527105,9.983756631362963,8
+Rule (2 action channels),takeover_coupling,11,0.0,,,8
+Rule (2 action channels),takeover_slow,9,0.3333333333333333,10.592737525052002,1.702383635774936,8
+IsolationForest,takeover_abrupt,6,0.0,,,8
+IsolationForest,takeover_adaptive,10,0.0,,,8
+IsolationForest,takeover_coupling,11,0.0,,,8
+IsolationForest,takeover_slow,9,0.2222222222222222,10.2869348946928,2.3793321718663663,8
+Circulation alone (label-free),takeover_abrupt,6,0.0,,,8
+Circulation alone (label-free),takeover_adaptive,10,0.1,6.640229681203834,23.23083004756745,8
+Circulation alone (label-free),takeover_coupling,11,0.1818181818181818,20.22654792105905,7.732619078634528,8
+Circulation alone (label-free),takeover_slow,9,0.0,,,8
+Phase-field radius alone (label-free),takeover_abrupt,6,0.0,,,8
+Phase-field radius alone (label-free),takeover_adaptive,10,0.0,,,8
+Phase-field radius alone (label-free),takeover_coupling,11,0.0,,,8
+Phase-field radius alone (label-free),takeover_slow,9,0.1111111111111111,12.72195069989766,1.0448864943280824,8
+GBM static,takeover_abrupt,6,0.0,,,8
+GBM static,takeover_adaptive,10,0.7,21.985587078355977,16.886054633565436,8
+GBM static,takeover_coupling,11,0.0,,,8
+GBM static,takeover_slow,9,0.4444444444444444,8.448661754688857,7.728889465435557,8
+GBM static+vel/acc,takeover_abrupt,6,0.0,,,8
+GBM static+vel/acc,takeover_adaptive,10,0.6,20.397864246512263,16.778874833949573,8
+GBM static+vel/acc,takeover_coupling,11,0.0,,,8
+GBM static+vel/acc,takeover_slow,9,0.4444444444444444,8.448661754688857,7.728889465435557,8
+GBM full kinematic,takeover_abrupt,6,0.0,,,8
+GBM full kinematic,takeover_adaptive,10,0.8,20.305209084936955,14.580116416701046,8
+GBM full kinematic,takeover_coupling,11,0.0,,,8
+GBM full kinematic,takeover_slow,9,0.4444444444444444,9.580066567250428,7.728889465435557,8
+GBM full + creep guard,takeover_abrupt,6,0.0,,,8
+GBM full + creep guard,takeover_adaptive,10,0.9,19.412898659962792,16.886054633565436,8
+GBM full + creep guard,takeover_coupling,11,0.0,,,8
+GBM full + creep guard,takeover_slow,9,0.6666666666666666,10.14116352828608,6.009331383811215,8
+GBM + phase-field (NEHPFI),takeover_abrupt,6,0.0,,,8
+GBM + phase-field (NEHPFI),takeover_adaptive,10,1.0,20.57709775293065,13.85945420090478,8
+GBM + phase-field (NEHPFI),takeover_coupling,11,0.0,,,8
+GBM + phase-field (NEHPFI),takeover_slow,9,0.5555555555555556,10.344786601261887,7.302674508560528,8
+GBM + circulation,takeover_abrupt,6,0.0,,,8
+GBM + circulation,takeover_adaptive,10,0.7,19.591257430027284,17.784029908881394,8
+GBM + circulation,takeover_coupling,11,0.0,,,8
+GBM + circulation,takeover_slow,9,0.5555555555555556,9.86891667209693,7.302674508560528,8
+GBM v3 (+ phase-field + circulation),takeover_abrupt,6,0.0,,,8
+GBM v3 (+ phase-field + circulation),takeover_adaptive,10,0.9,18.383506245509334,17.958384427812177,8
+GBM v3 (+ phase-field + circulation),takeover_coupling,11,0.0,,,8
+GBM v3 (+ phase-field + circulation),takeover_slow,9,0.6666666666666666,9.604111222268692,6.835801971547625,8
+zdist (3-session mean),takeover_abrupt,8,0.0,,,9
+zdist (3-session mean),takeover_adaptive,10,0.0,,,9
+zdist (3-session mean),takeover_coupling,14,0.0,,,9
+zdist (3-session mean),takeover_slow,7,0.5714285714285714,13.573665941089004,1.5292415275572182,9
+EWMA(distance),takeover_abrupt,8,0.0,,,9
+EWMA(distance),takeover_adaptive,10,0.0,,,9
+EWMA(distance),takeover_coupling,14,0.0,,,9
+EWMA(distance),takeover_slow,7,0.2857142857142857,17.373024239638248,0.8873306040647009,9
+CUSUM(distance),takeover_abrupt,8,0.0,,,9
+CUSUM(distance),takeover_adaptive,10,0.0,,,9
+CUSUM(distance),takeover_coupling,14,0.0,,,9
+CUSUM(distance),takeover_slow,7,0.0,,,9
+Rule (2 action channels),takeover_abrupt,8,0.25,2.5998914388365577,1.1857616314271553,9
+Rule (2 action channels),takeover_adaptive,10,0.1,26.681842459729022,0.9093053083323924,9
+Rule (2 action channels),takeover_coupling,14,0.0,,,9
+Rule (2 action channels),takeover_slow,7,0.8571428571428571,12.322908788327863,0.8680796321549735,9
+IsolationForest,takeover_abrupt,8,0.0,,,9
+IsolationForest,takeover_adaptive,10,0.0,,,9
+IsolationForest,takeover_coupling,14,0.0,,,9
+IsolationForest,takeover_slow,7,0.4285714285714285,12.393852471011826,3.403523896569112,9
+Circulation alone (label-free),takeover_abrupt,8,0.0,,,9
+Circulation alone (label-free),takeover_adaptive,10,0.1,26.98743382653865,5.460771461089806,9
+Circulation alone (label-free),takeover_coupling,14,0.1428571428571428,16.55815258038175,9.055677737439844,9
+Circulation alone (label-free),takeover_slow,7,0.0,,,9
+Phase-field radius alone (label-free),takeover_abrupt,8,0.0,,,9
+Phase-field radius alone (label-free),takeover_adaptive,10,0.0,,,9
+Phase-field radius alone (label-free),takeover_coupling,14,0.0,,,9
+Phase-field radius alone (label-free),takeover_slow,7,0.4285714285714285,16.346497077720798,1.2042527268234835,9
+GBM static,takeover_abrupt,8,0.0,,,9
+GBM static,takeover_adaptive,10,1.0,22.67471888627208,12.638878677795432,9
+GBM static,takeover_coupling,14,0.0,,,9
+GBM static,takeover_slow,7,0.5714285714285714,9.623700440930875,6.161619740236432,9
+GBM static+vel/acc,takeover_abrupt,8,0.0,,,9
+GBM static+vel/acc,takeover_adaptive,10,1.0,19.22519474764173,14.23641472175104,9
+GBM static+vel/acc,takeover_coupling,14,0.0,,,9
+GBM static+vel/acc,takeover_slow,7,0.5714285714285714,9.25548195763526,6.529838223532046,9
+GBM full kinematic,takeover_abrupt,8,0.0,,,9
+GBM full kinematic,takeover_adaptive,10,1.0,18.75885993397607,14.947920119965625,9
+GBM full kinematic,takeover_coupling,14,0.0,,,9
+GBM full kinematic,takeover_slow,7,0.7142857142857143,9.11375387371112,4.955769987346585,9
+GBM full + creep guard,takeover_abrupt,8,0.0,,,9
+GBM full + creep guard,takeover_adaptive,10,1.0,18.73587252417717,16.900517760403062,9
+GBM full + creep guard,takeover_coupling,14,0.0,,,9
+GBM full + creep guard,takeover_slow,7,0.4285714285714285,11.49697426015652,4.798413508732338,9
+GBM + phase-field (NEHPFI),takeover_abrupt,8,0.0,,,9
+GBM + phase-field (NEHPFI),takeover_adaptive,10,1.0,19.44967857069525,15.394057347743448,9
+GBM + phase-field (NEHPFI),takeover_coupling,14,0.0,,,9
+GBM + phase-field (NEHPFI),takeover_slow,7,0.2857142857142857,10.156290303509138,2.1747123927553247,9
+GBM + circulation,takeover_abrupt,8,0.0,,,9
+GBM + circulation,takeover_adaptive,10,1.0,18.09689572039799,17.05669050741521,9
+GBM + circulation,takeover_coupling,14,0.1428571428571428,9.601650279921998,18.76318228295049,9
+GBM + circulation,takeover_slow,7,0.4285714285714285,11.49697426015652,4.906956034210566,9
+GBM v3 (+ phase-field + circulation),takeover_abrupt,8,0.0,,,9
+GBM v3 (+ phase-field + circulation),takeover_adaptive,10,1.0,19.65795408903658,15.296470892567996,9
+GBM v3 (+ phase-field + circulation),takeover_coupling,14,0.0714285714285714,15.6359992299749,12.541985340888344,9
+GBM v3 (+ phase-field + circulation),takeover_slow,7,0.1428571428571428,10.388466535848494,2.74762277435957,9

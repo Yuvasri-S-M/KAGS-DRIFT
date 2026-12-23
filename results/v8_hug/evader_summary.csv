@@ -1,0 +1,4 @@
+round,stage 1 (baseline drift),stage 1 (baseline drift) + randomised threshold,stage 2a (+hug signature only),stage 2b (+channel/path/direction only),"control (different features, no hug)",stage 2 (hug-aware),stage 2 (hug-aware) + randomised threshold,mean_gamma_star,could_hide
+evaders hide from stage 1,0.0,0.0,0.3333333333333333,0.3333333333333333,0.0,0.3888888888888889,0.05555555555555555,0.7699218750000001,1.0
+evaders hide from stage 1's randomised line (nominal),0.4444444444444444,0.16666666666666666,0.5,0.5555555555555556,0.3888888888888889,0.6111111111111112,0.16666666666666666,1.0,1.0
+evaders hide from stage 2,0.0,0.0,0.05555555555555555,0.0,0.0,0.0,0.0,0.6866319444444444,1.0

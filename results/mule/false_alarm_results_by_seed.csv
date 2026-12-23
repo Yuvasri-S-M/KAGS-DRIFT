@@ -1,0 +1,136 @@
+detector,episode,false_alarm_rate,seed
+zdist (3-session mean),atypical_stable,0.034482758620689655,7
+zdist (3-session mean),benign,0.0,7
+zdist (3-session mean),life_event,0.4166666666666667,7
+zdist (3-session mean),travel,0.14285714285714285,7
+zdist (3-session mean),ALL non-attack,0.08187134502923976,7
+EWMA(distance),atypical_stable,0.034482758620689655,7
+EWMA(distance),benign,0.0,7
+EWMA(distance),life_event,0.4166666666666667,7
+EWMA(distance),travel,0.0,7
+EWMA(distance),ALL non-attack,0.06432748538011696,7
+CUSUM(distance),atypical_stable,0.10344827586206896,7
+CUSUM(distance),benign,0.0,7
+CUSUM(distance),life_event,0.041666666666666664,7
+CUSUM(distance),travel,0.0,7
+CUSUM(distance),ALL non-attack,0.023391812865497075,7
+Rule (2 action channels),atypical_stable,0.034482758620689655,7
+Rule (2 action channels),benign,0.0,7
+Rule (2 action channels),life_event,0.2916666666666667,7
+Rule (2 action channels),travel,0.09523809523809523,7
+Rule (2 action channels),ALL non-attack,0.05847953216374269,7
+IsolationForest,atypical_stable,0.0,7
+IsolationForest,benign,0.0,7
+IsolationForest,life_event,0.375,7
+IsolationForest,travel,0.0,7
+IsolationForest,ALL non-attack,0.05263157894736842,7
+GBM static,atypical_stable,0.0,7
+GBM static,benign,0.0,7
+GBM static,life_event,0.20833333333333334,7
+GBM static,travel,0.14285714285714285,7
+GBM static,ALL non-attack,0.04678362573099415,7
+GBM static+vel/acc,atypical_stable,0.0,7
+GBM static+vel/acc,benign,0.0,7
+GBM static+vel/acc,life_event,0.375,7
+GBM static+vel/acc,travel,0.19047619047619047,7
+GBM static+vel/acc,ALL non-attack,0.07602339181286549,7
+GBM full kinematic,atypical_stable,0.0,7
+GBM full kinematic,benign,0.0,7
+GBM full kinematic,life_event,0.25,7
+GBM full kinematic,travel,0.14285714285714285,7
+GBM full kinematic,ALL non-attack,0.05263157894736842,7
+GBM full + creep guard,atypical_stable,0.0,7
+GBM full + creep guard,benign,0.0,7
+GBM full + creep guard,life_event,0.125,7
+GBM full + creep guard,travel,0.19047619047619047,7
+GBM full + creep guard,ALL non-attack,0.04093567251461988,7
+zdist (3-session mean),atypical_stable,0.047619047619047616,8
+zdist (3-session mean),benign,0.0,8
+zdist (3-session mean),life_event,0.3333333333333333,8
+zdist (3-session mean),travel,0.0,8
+zdist (3-session mean),ALL non-attack,0.06470588235294118,8
+EWMA(distance),atypical_stable,0.0,8
+EWMA(distance),benign,0.0,8
+EWMA(distance),life_event,0.3333333333333333,8
+EWMA(distance),travel,0.0,8
+EWMA(distance),ALL non-attack,0.058823529411764705,8
+CUSUM(distance),atypical_stable,0.23809523809523808,8
+CUSUM(distance),benign,0.0,8
+CUSUM(distance),life_event,0.23333333333333334,8
+CUSUM(distance),travel,0.0,8
+CUSUM(distance),ALL non-attack,0.07058823529411765,8
+Rule (2 action channels),atypical_stable,0.14285714285714285,8
+Rule (2 action channels),benign,0.0,8
+Rule (2 action channels),life_event,0.13333333333333333,8
+Rule (2 action channels),travel,0.043478260869565216,8
+Rule (2 action channels),ALL non-attack,0.047058823529411764,8
+IsolationForest,atypical_stable,0.0,8
+IsolationForest,benign,0.0,8
+IsolationForest,life_event,0.2,8
+IsolationForest,travel,0.0,8
+IsolationForest,ALL non-attack,0.03529411764705882,8
+GBM static,atypical_stable,0.0,8
+GBM static,benign,0.0,8
+GBM static,life_event,0.1,8
+GBM static,travel,0.0,8
+GBM static,ALL non-attack,0.01764705882352941,8
+GBM static+vel/acc,atypical_stable,0.0,8
+GBM static+vel/acc,benign,0.0,8
+GBM static+vel/acc,life_event,0.06666666666666667,8
+GBM static+vel/acc,travel,0.043478260869565216,8
+GBM static+vel/acc,ALL non-attack,0.01764705882352941,8
+GBM full kinematic,atypical_stable,0.0,8
+GBM full kinematic,benign,0.0,8
+GBM full kinematic,life_event,0.1,8
+GBM full kinematic,travel,0.08695652173913043,8
+GBM full kinematic,ALL non-attack,0.029411764705882353,8
+GBM full + creep guard,atypical_stable,0.0,8
+GBM full + creep guard,benign,0.0,8
+GBM full + creep guard,life_event,0.06666666666666667,8
+GBM full + creep guard,travel,0.043478260869565216,8
+GBM full + creep guard,ALL non-attack,0.01764705882352941,8
+zdist (3-session mean),atypical_stable,0.037037037037037035,9
+zdist (3-session mean),benign,0.0,9
+zdist (3-session mean),life_event,0.2916666666666667,9
+zdist (3-session mean),travel,0.05555555555555555,9
+zdist (3-session mean),ALL non-attack,0.05389221556886228,9
+EWMA(distance),atypical_stable,0.07407407407407407,9
+EWMA(distance),benign,0.0,9
+EWMA(distance),life_event,0.2916666666666667,9
+EWMA(distance),travel,0.0,9
+EWMA(distance),ALL non-attack,0.05389221556886228,9
+CUSUM(distance),atypical_stable,0.25925925925925924,9
+CUSUM(distance),benign,0.0,9
+CUSUM(distance),life_event,0.16666666666666666,9
+CUSUM(distance),travel,0.0,9
+CUSUM(distance),ALL non-attack,0.0658682634730539,9
+Rule (2 action channels),atypical_stable,0.14814814814814814,9
+Rule (2 action channels),benign,0.0,9
+Rule (2 action channels),life_event,0.20833333333333334,9
+Rule (2 action channels),travel,0.05555555555555555,9
+Rule (2 action channels),ALL non-attack,0.059880239520958084,9
+IsolationForest,atypical_stable,0.07407407407407407,9
+IsolationForest,benign,0.0,9
+IsolationForest,life_event,0.25,9
+IsolationForest,travel,0.05555555555555555,9
+IsolationForest,ALL non-attack,0.05389221556886228,9
+GBM static,atypical_stable,0.0,9
+GBM static,benign,0.0,9
+GBM static,life_event,0.08333333333333333,9
+GBM static,travel,0.05555555555555555,9
+GBM static,ALL non-attack,0.017964071856287425,9
+GBM static+vel/acc,atypical_stable,0.0,9
+GBM static+vel/acc,benign,0.0,9
+GBM static+vel/acc,life_event,0.125,9
+GBM static+vel/acc,travel,0.05555555555555555,9
+GBM static+vel/acc,ALL non-attack,0.023952095808383235,9
+GBM full kinematic,atypical_stable,0.0,9
+GBM full kinematic,benign,0.0,9
+GBM full kinematic,life_event,0.4166666666666667,9
+GBM full kinematic,travel,0.0,9
+GBM full kinematic,ALL non-attack,0.059880239520958084,9
+GBM full + creep guard,atypical_stable,0.0,9
+GBM full + creep guard,benign,0.0,9
+GBM full + creep guard,life_event,0.3333333333333333,9
+GBM full + creep guard,travel,0.05555555555555555,9
+GBM full + creep guard,ALL non-attack,0.05389221556886228,9

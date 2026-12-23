@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bank Replay: Behavioral Drift Detection Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #edf1ee; --panel: #f6f8f6; --ink: #17262f; --muted: #566870; --grid: #d3dcd8; --rule: #c3cfca;
+  --trace: #1d6b73; --critical: #a8203f; --high: #a86a12; --watch: #52688a; --cleared: #2e6d49;
+  --band: rgba(168, 32, 63, 0.10);
+  --purple: #6d28d9; --cyan: #0e7490;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1a1f; --panel: #14232a; --ink: #e3ece8; --muted: #94a6ac; --grid: #25363d; --rule: #2d4048;
+    --trace: #62c3cb; --critical: #ff7390; --high: #e3a950; --watch: #94abc8; --cleared: #6fc392;
+    --band: rgba(255, 115, 144, 0.14);
+    --purple: #a78bfa; --cyan: #38bdf8;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1a1f; --panel: #14232a; --ink: #e3ece8; --muted: #94a6ac; --grid: #25363d; --rule: #2d4048;
+  --trace: #62c3cb; --critical: #ff7390; --high: #e3a950; --watch: #94abc8; --cleared: #6fc392;
+  --band: rgba(255, 115, 144, 0.14);
+  --purple: #a78bfa; --cyan: #38bdf8;
+}
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--sans); min-height: 100%; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--trace); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 26px 20px 48px; }
+
+/* Header */
+.header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+h1 { font: 600 clamp(24px, 3.5vw, 36px)/1.15 var(--serif); margin: 0; letter-spacing: -0.01em; }
+.model-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--trace); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; vertical-align: middle; }
+.lede { font: 400 16px/1.55 var(--serif); color: var(--muted); max-width: 78ch; margin: 0 0 16px; }
+
+/* Persistent Model Accuracy Banner */
+.model-accuracy-banner {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 10px 0 22px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.acc-bar-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+}
+.acc-bar-title {
+  font: 600 17px/1.2 var(--serif);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.acc-bar-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.acc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.acc-box {
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.acc-box .lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.acc-box .val {
+  font: 600 26px/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 3px;
+}
+.acc-box .sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.val-green { color: var(--cleared); }
+.val-teal { color: var(--trace); }
+.val-amber { color: var(--high); }
+.val-blue { color: var(--watch); }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; margin-bottom: 8px; }
+.play { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 7px 20px; cursor: pointer; font-weight: 600; min-width: 96px; }
+.play:hover { opacity: .88; }
+.daylabel { font: 600 22px/1 var(--serif); font-variant-numeric: tabular-nums; min-width: 4.6em; }
+.field { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+select { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.strip { display: block; width: 100%; height: 54px; }
+input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--ink); }
+
+/* Quick KPIs */
+.kpis { display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 16px 0 6px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.kpi b { display: block; font: 600 26px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--muted); font-size: 12.5px; }
+.note { color: var(--muted); font-size: 12.5px; margin: 6px 0 14px; }
+
+/* Jump shortcuts */
+.jump { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.jump span { font-weight: 600; }
+.jump button { background: none; border: 0; padding: 0; color: var(--trace); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.jump button:hover { opacity: 0.8; }
+
+/* Tabs */
+.tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 0; border-bottom: 1px solid var(--rule); padding-bottom: 0; }
+.tab-btn { background: none; border: 1px solid transparent; border-bottom: 0; padding: 10px 18px; border-radius: 6px 6px 0 0; cursor: pointer; font-weight: 500; font-size: 14px; color: var(--muted); transition: all 0.15s ease; }
+.tab-btn:hover { background: color-mix(in srgb, var(--panel) 70%, transparent); color: var(--ink); }
+.tab-btn.active { background: var(--panel); color: var(--ink); border-color: var(--rule); font-weight: 600; position: relative; top: 1px; }
+
+/* Main columns */
+.cols { display: grid; grid-template-columns: minmax(0, 4.8fr) minmax(0, 7.2fr); gap: 0; border: 1px solid var(--rule); border-top: 0; background: var(--panel); border-radius: 0 0 8px 8px; overflow: hidden; }
+.queue { border-right: 1px solid var(--rule); min-width: 0; }
+.case { padding: 22px 24px; min-width: 0; }
+.sect { font: 600 16px/1.3 var(--serif); padding: 16px 18px 10px; margin: 0; }
+
+/* Queue rows */
+.row { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--rule); border-left: 4px solid transparent; padding: 11px 16px; cursor: pointer; transition: background 0.12s; }
+.row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.row[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.row.critical { border-left-color: var(--critical); }
+.row.high { border-left-color: var(--high); }
+.row.watch { border-left-color: var(--watch); }
+.row .top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.row .tier { font-weight: 600; font-size: 12.5px; }
+.critical .tier { color: var(--critical); }
+.high .tier { color: var(--high); }
+.watch .tier { color: var(--watch); }
+.row .why { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.35; }
+.empty { padding: 14px 18px 20px; color: var(--muted); font-size: 14px; }
+.closed { border-top: 1px solid var(--rule); padding: 12px 18px 16px; font-size: 13px; color: var(--muted); }
+.closed div { margin-top: 4px; }
+.closed .g { color: var(--cleared); font-weight: 600; }
+.closed .f { color: var(--critical); font-weight: 600; }
+
+/* Case views & Paneling */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.case h2 { font: 600 24px/1.2 var(--serif); margin: 0 0 8px; }
+.story { font: 400 16px/1.55 var(--serif); margin: 10px 0 14px; max-width: 66ch; }
+.story p { margin: 0 0 8px; }
+.toggle { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13.5px; margin: 0 0 10px; cursor: pointer; }
+.action { border-left: 3px solid var(--ink); padding: 6px 0 6px 14px; margin: 12px 0 16px; font-size: 14.5px; background: color-mix(in srgb, var(--ink) 3%, transparent); border-radius: 0 4px 4px 0; }
+svg.chart { width: 100%; height: auto; display: block; margin-top: 10px; }
+svg text { fill: var(--muted); font: 400 11px var(--sans); }
+.legend { color: var(--muted); font-size: 12.5px; margin-top: 8px; line-height: 1.4; }
+
+/* Outcome Banners */
+.banner { border-radius: 6px; padding: 10px 14px; margin: 10px 0 14px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.banner.stopped { background: color-mix(in srgb, var(--cleared) 12%, transparent); border: 1px solid var(--cleared); color: var(--cleared); }
+.banner.missed { background: color-mix(in srgb, var(--critical) 12%, transparent); border: 1px solid var(--critical); color: var(--critical); }
+.banner.genuine { background: color-mix(in srgb, var(--watch) 12%, transparent); border: 1px solid var(--watch); color: var(--watch); }
+.banner.early { background: color-mix(in srgb, var(--high) 12%, transparent); border: 1px solid var(--high); color: var(--high); }
+
+/* Attack and Architecture Cards */
+.card-section { margin-bottom: 24px; }
+.card-section h3 { font: 600 20px/1.3 var(--serif); margin: 0 0 10px; }
+.attack-card { background: color-mix(in srgb, var(--panel) 90%, var(--paper)); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; margin-bottom: 16px; border-left: 5px solid var(--rule); }
+.attack-card.abrupt { border-left-color: var(--critical); }
+.attack-card.slow { border-left-color: var(--high); }
+.attack-card.adaptive { border-left-color: var(--purple); }
+.attack-card.benign { border-left-color: var(--cleared); }
+.attack-card.life { border-left-color: var(--watch); }
+.attack-card.travel { border-left-color: var(--trace); }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.card-title { font: 600 18px/1.2 var(--serif); margin: 0; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.critical { background: color-mix(in srgb, var(--critical) 15%, transparent); color: var(--critical); border: 1px solid var(--critical); }
+.pill.high { background: color-mix(in srgb, var(--high) 15%, transparent); color: var(--high); border: 1px solid var(--high); }
+.pill.purple { background: color-mix(in srgb, var(--purple) 15%, transparent); color: var(--purple); border: 1px solid var(--purple); }
+.pill.cleared { background: color-mix(in srgb, var(--cleared) 15%, transparent); color: var(--cleared); border: 1px solid var(--cleared); }
+.pill.watch { background: color-mix(in srgb, var(--watch) 15%, transparent); color: var(--watch); border: 1px solid var(--watch); }
+.pill.trace { background: color-mix(in srgb, var(--trace) 15%, transparent); color: var(--trace); border: 1px solid var(--trace); }
+.attack-summary { font-size: 14.5px; line-height: 1.5; margin: 4px 0 10px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; font-size: 13.5px; }
+.detail-box { background: color-mix(in srgb, var(--ink) 3%, transparent); border-radius: 6px; padding: 8px 12px; }
+.detail-box strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+
+/* Reason Cards in Explanation tab */
+.reason-box { background: color-mix(in srgb, var(--ink) 3%, transparent); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; margin: 8px 0; }
+.reason-box h5 { margin: 0 0 4px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.reason-box p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+/* Kinematics Mini Grid */
+.kin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 12px 0 16px; }
+.kin-item { background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 6px; padding: 8px 10px; }
+.kin-item .kname { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.kin-item .kval { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; font-family: var(--serif); margin: 2px 0; }
+.kin-item .kdesc { font-size: 11px; color: var(--muted); line-height: 1.25; }
+
+/* Metric Grids and Tables */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+.metric-card { background: color-mix(in srgb, var(--panel) 90%, var(--paper)); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.metric-card h4 { margin: 0 0 6px; font: 600 13px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-card .value { font: 600 28px/1.1 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink); }
+.metric-card .label { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 13.5px; }
+.data-table th, .data-table td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+.data-table th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table tr:hover { background: color-mix(in srgb, var(--ink) 2%, transparent); }
+
+.foot { color: var(--muted); font-size: 13px; margin-top: 26px; max-width: 82ch; line-height: 1.5; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr; }
+  .queue { border-right: 0; border-bottom: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-row">
+    <h1>Watching a Simulated Bank for Account Takeovers</h1>
+    <span class="model-badge" id="model-badge">HistGradientBoosting (21 Kinematic Features)</span>
+  </div>
+  <p class="lede">A year of simulated customers flows through the causal behavioral drift engine in time order. When customer actions drift away from their personal multi-channel baseline in a sustained, non-settling manner, an alert enters the analyst queue.</p>
+
+  <!-- Persistent Trained Model Accuracy Banner (Always Visible on Screen) -->
+  <div class="model-accuracy-banner" id="accuracy-banner">
+    <div class="acc-bar-title-row">
+      <div class="acc-bar-title">
+        <span>&#128737;</span> <strong>Trained Model Performance &amp; Accuracy</strong>
+        <span class="pill trace" id="banner-model-name">HistGradientBoosting</span>
+      </div>
+      <div class="acc-bar-sub">Evaluated on 150 Unseen Simulated Customers (180 Days) | Calibrated 5% False Alarm Budget</div>
+    </div>
+    <div class="acc-grid">
+      <div class="acc-box" style="border-left: 3px solid var(--cleared);">
+        <div class="lbl">Trained Model Accuracy</div>
+        <div class="val val-green" id="banner-acc">91.1%</div>
+        <div class="sub">&plusmn; 0.7% on benchmark readout (5-fold CV)</div>
+      </div>
+      <div class="acc-box" style="border-left: 3px solid var(--trace);">
+        <div class="lbl">Benchmark ROC-AUC</div>
+        <div class="val val-teal" id="banner-auc">95.5%</div>
+        <div class="sub">High attack discrimination power</div>
+      </div>
+      <div class="acc-box" style="border-left: 3px solid var(--cleared);">
+        <div class="lbl">Takeovers Stopped Early</div>
+        <div class="val val-green" id="banner-det">62.5%</div>
+        <div class="sub">35 of 56 attacks caught before cash-out</div>
+      </div>
+      <div class="acc-box" style="border-left: 3px solid var(--watch);">
+        <div class="lbl">Median Warning Advance</div>
+        <div class="val val-blue" id="banner-lead">12.8 Days</div>
+        <div class="sub">Advance notice before cash-out occurs</div>
+      </div>
+      <div class="acc-box" style="border-left: 3px solid var(--high);">
+        <div class="lbl">Overall False Alarm Rate</div>
+        <div class="val val-amber" id="banner-fa">7.4%</div>
+        <div class="sub">Only 1.7% on pure benign cohort (1/58)</div>
+      </div>
+      <div class="acc-box" style="border-left: 3px solid var(--ink);">
+        <div class="lbl">Calibrated Alert Threshold</div>
+        <div class="val" id="banner-thr">0.9610</div>
+        <div class="sub">Quantile on validation non-attack clients</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="play" id="play" aria-label="Play or pause the replay">Play</button>
+    <span class="daylabel" id="daylabel" aria-live="polite">Day 0</span>
+    <label class="field">Speed
+      <select id="speed"><option value="1">Slow</option><option value="3" selected>Normal</option><option value="8">Fast</option></select>
+    </label>
+  </div>
+  <svg class="strip" id="strip" role="img" aria-label="Open alerts per day"></svg>
+  <input type="range" id="slider" min="0" max="179" value="0" step="1" aria-label="Day of the replay">
+
+  <div class="kpis" id="kpis"></div>
+  <p class="note">Summary figures compare daily replay alerts against simulation ground truth. A real bank operates without hindsight labels.</p>
+
+  <p class="jump" id="jump">
+    <span>Jump to:</span>
+    <button data-s="early">a takeover stopped early</button>
+    <button data-s="life">a life event that tripped the alarm</button>
+    <button data-s="missed">a takeover that got through</button>
+    <button data-s="travel">a traveller flagged by mistake</button>
+  </p>
+
+  <div class="tab-bar" id="tab-bar">
+    <button class="tab-btn active" data-tab="case">Customer Case File</button>
+    <button class="tab-btn" data-tab="explanation">Why This Alert?</button>
+    <button class="tab-btn" data-tab="attack-types">Attack Types Explained</button>
+    <button class="tab-btn" data-tab="accuracy">Model Accuracy &amp; Metrics</button>
+    <button class="tab-btn" data-tab="models">Models &amp; Architecture</button>
+  </div>
+
+  <div class="cols">
+    <section class="queue" aria-label="Analyst queue">
+      <h2 class="sect">Open Alerts Today</h2>
+      <div id="queue"></div>
+      <div class="closed" id="closed"></div>
+    </section>
+    <section class="case" aria-label="Customer case file" id="case">
+      <div class="tab-panel active" id="panel-case"></div>
+      <div class="tab-panel" id="panel-explanation"></div>
+      <div class="tab-panel" id="panel-attack-types"></div>
+      <div class="tab-panel" id="panel-accuracy"></div>
+      <div class="tab-panel" id="panel-models"></div>
+    </section>
+  </div>
+
+  <p class="foot">All events shown are simulated, including customers and the simulated analyst (operating with ground-truth hindsight to demonstrate the complete detection and remediation loop). Attack frequency in this benchmark is heightened to evaluate detection kinematics. The scoring engine and kinematic state machines run real causal inference.</p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const H = D.horizon;
+
+const WHY = {
+  sustained_outward_drift: "Sustained outward drift (keeps drifting away from personal baseline without returning)",
+  not_settling: "Not settling (behavior does not stabilize or level off at a new normal)",
+  multi_channel_shift: "Multi-channel shift (multiple behaviors changed at once: device, hour, payee, or amount)",
+  payee_or_amount_shift: "Payee or amount shift (abnormal recipient novelty or transaction amount departure)",
+  precursor_activity: "Precursor activity (burst of failed logins or password reset requests prior to event)",
+  baseline_creep: "Baseline creep (shadow baseline being slowly pulled away from 30-day frozen anchor)",
+  high_drift_energy: "High drift energy (large cumulative un-reversed displacement accumulated over time)"
+};
+
+const WHY_DETAILS = {
+  sustained_outward_drift: {
+    icon: "&#128200;",
+    meaning: "The customer's pattern moved away from their historical baseline and stayed away.",
+    banking: "In normal banking, customers return to regular habits. Attackers remain detached."
+  },
+  not_settling: {
+    icon: "&#127754;",
+    meaning: "The recent variance is unstable compared to the total displacement.",
+    banking: "Genuine changes (e.g. moving house) settle into a predictable routine. Takeovers remain erratic."
+  },
+  multi_channel_shift: {
+    icon: "&#128256;",
+    meaning: "3 or more orthogonal channels (device, hour, entropy, payee, amount) jumped simultaneously.",
+    banking: "A legitimate user might use a new phone OR send money late at night, but rarely does everything shift simultaneously."
+  },
+  payee_or_amount_shift: {
+    icon: "&#128179;",
+    meaning: "Payee novelty or transaction amount exceeded critical historical bounds.",
+    banking: "Strong precursor to immediate wire fraud or account draining."
+  },
+  precursor_activity: {
+    icon: "&#128272;",
+    meaning: "Failed logins or credential recovery requests preceded this active session.",
+    banking: "Direct signal of brute-force credential stuffing or social-engineered recovery bypass."
+  },
+  baseline_creep: {
+    icon: "&#128034;",
+    meaning: "The active moving baseline is dragging away from the original 30-day anchor.",
+    banking: "Signature of patient attackers attempting to poison adaptive fraud models."
+  },
+  high_drift_energy: {
+    icon: "&#9889;",
+    meaning: "Integrated positive velocity (L_excess) exceeded safety limits.",
+    banking: "Even if daily velocity is low, the cumulative departure represents substantial structural change."
+  }
+};
+
+const TIER = { critical: "Critical", high: "High", watch: "Watch" };
+const EPI = {
+  benign: "an ordinary customer",
+  life_event: "a genuine life event (settled at a new normal)",
+  travel: "a temporary trip (returned to normal)",
+  takeover_abrupt: "a sudden takeover (smash-and-grab)",
+  takeover_slow: "a slow takeover (patient scout)",
+  takeover_adaptive: "an adaptive takeover (threshold-hugging stealth mimic)"
+};
+
+const state = { day: 0, playing: false, speed: 3, sel: null, truth: false, timer: null };
+const $ = (id) => document.getElementById(id);
+const byDay = {};
+D.days.forEach(d => { byDay[d.day] = d; });
+const isAttack = (c) => (c.episode || "").indexOf("takeover") === 0;
+
+function why(a) {
+  const r = (a.reasons || []).map(x => WHY[x] || x);
+  return r.length ? r.slice(0, 3).join(", ") : "model score above alert threshold";
+}
+
+function outcome(c) {
+  if (!isAttack(c)) return null;
+  if (c.first_alert === null) return "missed";
+  if (c.first_alert >= c.onset && c.first_alert <= c.cashout) return "stopped";
+  if (c.first_alert < c.onset) return "early";
+  return "late";
+}
+
+function kpis(day) {
+  let raised = 0, stopped = 0, genuine = 0;
+  const open = (byDay[day] || { open: [] }).open.length;
+  Object.values(D.clients).forEach(c => {
+    if (c.first_alert === null || Math.floor(c.first_alert) > day) return;
+    raised++;
+    if (isAttack(c)) { if (outcome(c) === "stopped") stopped++; } else genuine++;
+  });
+  return [
+    [open, "open alerts today"],
+    [raised, "alerts raised so far"],
+    [stopped, "takeovers stopped before cash-out"],
+    [genuine, "genuine customers alerted (false alarms)"]
+  ];
+}
+
+function strip() {
+  const w = 1000, h = 54, n = H, bw = w / n;
+  let mx = 1; D.days.forEach(d => { mx = Math.max(mx, d.open.length); });
+  let s = "";
+  D.days.forEach(d => {
+    const bh = (d.open.length / mx) * (h - 8);
+    s += `<rect x="${(d.day * bw).toFixed(2)}" y="${(h - bh).toFixed(2)}" width="${Math.max(bw - 0.6, 0.6).toFixed(2)}" height="${bh.toFixed(2)}" fill="var(--ink)" opacity="0.55"/>`;
+  });
+  s += `<rect id="cur" x="${(state.day * bw).toFixed(2)}" y="0" width="${Math.max(bw, 2).toFixed(2)}" height="${h}" fill="var(--critical)" opacity="0.9"/>`;
+  $("strip").setAttribute("viewBox", `0 0 ${w} ${h}`);
+  $("strip").setAttribute("preserveAspectRatio", "none");
+  $("strip").innerHTML = s;
+}
+
+function renderQueue() {
+  const open = (byDay[state.day] || { open: [] }).open;
+  let h = "";
+  if (!open.length) h = `<div class="empty">No open alerts today. Customers whose behavior remains inside normal boundaries or settles promptly stay off the queue.</div>`;
+  open.forEach(a => {
+    const t = a.tier || "watch";
+    h += `<button class="row ${t}" data-id="${a.id}" aria-pressed="${String(state.sel === a.id)}"><span class="top"><span>Customer ${a.id}</span><span class="tier">${TIER[t] || t}, score ${a.score.toFixed(2)}</span></span><span class="why">${why(a)}</span></button>`;
+  });
+  $("queue").innerHTML = h;
+  const closed = [];
+  Object.keys(D.clients).forEach(id => {
+    const v = D.clients[id].verdict;
+    if (v && Math.floor(v.day) <= state.day && Math.floor(v.day) > state.day - 8) closed.push([v.day, id, v.verdict]);
+  });
+  closed.sort((a, b) => b[0] - a[0]);
+  $("closed").innerHTML = closed.length
+    ? `<strong>Recently closed by the analyst</strong>` + closed.slice(0, 4).map(c => `<div>Customer ${c[1]}: <span class="${c[2] === "fraud" ? "f" : "g"}">${c[2] === "fraud" ? "fraud confirmed, account secured" : "genuine change, baseline re-anchored"}</span> on day ${Math.floor(c[0])}</div>`).join("")
+    : `<strong>Recently closed by the analyst</strong><div>Nothing in the last week.</div>`;
+}
+
+function chart(id, c) {
+  const W = 720, Ht = 330, ml = 40, mr = 12, x0 = ml, x1 = W - mr;
+  const X = (t) => x0 + (t / H) * (x1 - x0);
+  const p1t = 12, p1b = 190, p2t = 226, p2b = 300;
+  let maxD = 2; (c.d || []).forEach(v => { maxD = Math.max(maxD, v); }); (c.L || []).forEach(v => { maxD = Math.max(maxD, v); });
+  maxD = Math.ceil(maxD);
+  const Y1 = (v) => p1b - (v / maxD) * (p1b - p1t);
+  const Y2 = (v) => p2b - v * (p2b - p2t);
+  let s = "";
+  [0, maxD].forEach(v => { s += `<line x1="${x0}" x2="${x1}" y1="${Y1(v)}" y2="${Y1(v)}" stroke="var(--grid)"/><text x="${x0 - 6}" y="${Y1(v) + 4}" text-anchor="end">${v}</text>`; });
+  s += `<line x1="${x0}" x2="${x1}" y1="${Y1(1)}" y2="${Y1(1)}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0.6"/><text x="${x1}" y="${Y1(1) - 4}" text-anchor="end">this customer's usual level</text>`;
+  [0, 1].forEach(v => { s += `<line x1="${x0}" x2="${x1}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="var(--grid)"/><text x="${x0 - 6}" y="${Y2(v) + 4}" text-anchor="end">${v}</text>`; });
+  for (let d = 0; d <= H; d += 30) s += `<text x="${X(d)}" y="${p2b + 18}" text-anchor="middle">day ${d}</text>`;
+  if (state.truth && c.onset !== null) {
+    const a = X(c.onset), b = X(Math.min(c.cashout, H));
+    s += `<rect x="${a}" y="${p1t}" width="${Math.max(b - a, 2)}" height="${p2b - p1t}" fill="var(--band)"/><text x="${a + 4}" y="${p1t + 12}" style="fill:var(--critical)">takeover under way</text>`;
+  }
+  const vis = [];
+  (c.t || []).forEach((t, i) => { if (t <= state.day + 0.999) vis.push(i); });
+  vis.forEach(i => { s += `<circle cx="${X(c.t[i]).toFixed(1)}" cy="${Y1(c.d[i]).toFixed(1)}" r="1.7" fill="var(--trace)" opacity="0.4"/>`; });
+  if (vis.length) {
+    s += `<polyline fill="none" stroke="var(--trace)" stroke-width="2.2" points="${vis.map(i => X(c.t[i]).toFixed(1) + "," + Y1(c.L[i]).toFixed(1)).join(" ")}"/>`;
+    s += `<polyline fill="none" stroke="var(--ink)" stroke-width="1.6" points="${vis.map(i => X(c.t[i]).toFixed(1) + "," + Y2(c.s[i]).toFixed(1)).join(" ")}"/>`;
+  }
+  const thr = D.threshold || 0.961;
+  s += `<line x1="${x0}" x2="${x1}" y1="${Y2(thr)}" y2="${Y2(thr)}" stroke="var(--high)" stroke-dasharray="5 4"/><text x="${x1}" y="${Y2(thr) - 4}" text-anchor="end" style="fill:var(--high)">alert threshold (${thr.toFixed(3)})</text>`;
+  if (c.first_alert !== null && Math.floor(c.first_alert) <= state.day) {
+    s += `<line x1="${X(c.first_alert)}" x2="${X(c.first_alert)}" y1="${p1t}" y2="${p2b}" stroke="var(--high)" stroke-width="1.5"/><text x="${X(c.first_alert) + 4}" y="${p1t + 24}" style="fill:var(--high)">alert</text>`;
+  }
+  if (c.verdict && Math.floor(c.verdict.day) <= state.day) {
+    s += `<line x1="${X(c.verdict.day)}" x2="${X(c.verdict.day)}" y1="${p1t}" y2="${p2b}" stroke="var(--cleared)" stroke-dasharray="2 3"/><text x="${X(c.verdict.day) + 4}" y="${p1t + 38}" style="fill:var(--cleared)">closed</text>`;
+  }
+  s += `<line x1="${X(state.day)}" x2="${X(state.day)}" y1="${p1t}" y2="${p2b}" stroke="var(--ink)" stroke-width="1" opacity="0.7"/>`;
+  s += `<text x="${x0}" y="${p1t - 2}">behavior distance from normal (teal)</text><text x="${x0}" y="${p2t - 8}">alert score (black)</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Customer ${id} drift and alert score over time">${s}</svg>`;
+}
+
+function story(id, c) {
+  const p = [];
+  const fa = c.first_alert !== null && Math.floor(c.first_alert) <= state.day ? c.first_alert : null;
+  const seen = c.alert;
+  if (fa === null) {
+    p.push("No alert yet. This customer's behavior is inside their usual baseline range, or has not moved far enough to exceed the alert threshold.");
+  } else {
+    p.push(`The system raised an alert on Day ${Math.floor(fa)}${seen ? `: ${why(seen)}` : ""}.`);
+  }
+  if (c.verdict && Math.floor(c.verdict.day) <= state.day) {
+    p.push(c.verdict.verdict === "fraud"
+      ? `The analyst confirmed fraud on Day ${Math.floor(c.verdict.day)} and secured the account before further damage.`
+      : `The analyst judged the shift genuine on Day ${Math.floor(c.verdict.day)}. Normal baseline was re-anchored to the customer's new location/habit, so alerts cease.`);
+  }
+  if (state.truth) {
+    const o = outcome(c);
+    if (isAttack(c)) {
+      if (state.day < c.onset) p.push("Simulation ground truth: an account takeover has not started yet.");
+      else if (state.day < c.cashout) p.push(`Simulation ground truth: an account takeover began on Day ${Math.floor(c.onset)}. Fraudulent cash-out is scheduled for Day ${Math.floor(c.cashout)}.`);
+      else if (o === "missed" || o === "late") p.push(`Simulation ground truth: a takeover began on Day ${Math.floor(c.onset)} and cashed out on Day ${Math.floor(c.cashout)}. The alert did not trigger in time, so this attack succeeded.`);
+      else p.push(`Simulation ground truth: a takeover began on Day ${Math.floor(c.onset)}, with cash-out planned for Day ${Math.floor(c.cashout)}. The alert sounded ${Math.round(c.cashout - c.first_alert)} days before cash-out, successfully intercepting the theft.`);
+    } else {
+      p.push(`Simulation ground truth: ${EPI[c.episode]}.${fa !== null ? " This was a false alarm caused by legitimate lifestyle deviation." : ""}`);
+    }
+  }
+  return p.map(x => `<p>${x}</p>`).join("");
+}
+
+function generateExplanation(id, c) {
+  if (id === null || !c) {
+    return `<div class="attack-card"><div class="card-head"><h3 class="card-title">Select a Customer to Inspect Triage</h3></div><p>Pick any customer from the alert queue on the left, or use the Jump links above, to see the exact triage reasons, multi-channel kinematics, and recommended security actions.</p></div>`;
+  }
+  const fa = c.first_alert !== null && Math.floor(c.first_alert) <= state.day ? c.first_alert : null;
+  const seen = c.alert;
+  const isAtk = isAttack(c);
+  const o = outcome(c);
+
+  let html = `<div class="card-section">`;
+  html += `<h3>Customer ${id}: Alert Triage & Kinematics</h3>`;
+
+  // Outcome banner
+  if (fa !== null) {
+    if (isAtk) {
+      if (o === "stopped") {
+        const lead = Math.max(0, Math.round(c.cashout - c.first_alert));
+        html += `<div class="banner stopped"><span>&#128737;</span><strong>Takeover Stopped Early:</strong> Alert raised on Day ${Math.floor(fa)}, granting a <strong>${lead}-day warning window</strong> before the scheduled Day ${Math.floor(c.cashout)} cash-out.</div>`;
+      } else if (o === "early") {
+        html += `<div class="banner early"><span>&#9888;</span><strong>Early Warning:</strong> Alert sounded prior to active takeover onset. Precursor activity detected.</div>`;
+      } else {
+        html += `<div class="banner missed"><span>&#9888;</span><strong>Late Warning:</strong> Alert fired after cash-out had concluded.</div>`;
+      }
+    } else {
+      html += `<div class="banner genuine"><span>&#8505;</span><strong>Genuine Customer (False Alarm):</strong> Triggered by ${EPI[c.episode]}. Re-anchoring baseline stops repeat alerts.</div>`;
+    }
+  } else if (isAtk && state.day >= c.cashout) {
+    html += `<div class="banner missed"><span>&#10060;</span><strong>Missed Takeover:</strong> The attack executed and cashed out without crossing the alert threshold.</div>`;
+  }
+
+  // Reason cards
+  html += `<h4 style="margin:16px 0 8px;font:600 16px var(--serif);">Triggered Reason Codes</h4>`;
+  const reasons = (seen && seen.reasons && seen.reasons.length) ? seen.reasons : (fa ? ["model score above threshold"] : []);
+  if (!reasons.length) {
+    html += `<p style="color:var(--muted);font-size:14px;">No reasons triggered yet. Customer behavior is within expected variance.</p>`;
+  } else {
+    reasons.forEach(r => {
+      const info = WHY_DETAILS[r] || { icon: "&#128276;", meaning: WHY[r] || r, banking: "Exceeded calibrated statistical limits." };
+      html += `<div class="reason-box"><h5>${info.icon} ${r.replace(/_/g, ' ').toUpperCase()}</h5><p><strong>Behavioral Signal:</strong> ${info.meaning}</p><p style="margin-top:4px;"><strong>Banking Context:</strong> ${info.banking}</p></div>`;
+    });
+  }
+
+  // Kinematic Telemetry
+  if (seen && seen.kinematics) {
+    html += `<h4 style="margin:20px 0 6px;font:600 16px var(--serif);">Causal Kinematic Readings at Alert</h4>`;
+    html += `<div class="kin-grid">`;
+    const k = seen.kinematics;
+    const defs = [
+      ["d", k.d, "Mahalanobis Dist", "Distance from personal baseline"],
+      ["L", k.L, "Smoothed Drift", "EWMA smoothed distance"],
+      ["V", k.V, "Drift Velocity", "Speed of movement away"],
+      ["A", k.A, "Acceleration", "Rate velocity is changing"],
+      ["L_excess", k.L_excess, "Drift Energy", "Integrated un-reversed drift"],
+      ["E", k.E, "Eccentricity", "Directional persistence"],
+      ["settle_ratio", k.settle_ratio, "Settle Ratio", "Low = not settling (attack)"],
+      ["revert_ratio", k.revert_ratio, "Revert Ratio", "High = returns home (travel)"],
+      ["creep_rate", k.creep_rate, "Creep Rate", "Anchor baseline drift/day"],
+      ["breadth", k.breadth, "Channel Breadth", "Count of shifted channels"]
+    ];
+    defs.forEach(([key, val, name, desc]) => {
+      if (val !== undefined && val !== null) {
+        html += `<div class="kin-item"><div class="kname">${name}</div><div class="kval">${typeof val === 'number' ? val.toFixed(2) : val}</div><div class="kdesc">${desc}</div></div>`;
+      }
+    });
+    html += `</div>`;
+  }
+
+  // Recommended Action
+  if (seen && seen.action) {
+    html += `<div class="action"><strong>Recommended Security Playbook:</strong> ${seen.action}</div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+function renderAttackTypes() {
+  const panel = $("panel-attack-types");
+  panel.innerHTML = `
+    <div class="card-section">
+      <h3>Understanding Account Takeover (ATO) Attacks & Genuine Drift</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px;">
+        Unlike simple payment card fraud where a stolen card is swiped once, an <strong>Account Takeover (ATO)</strong> occurs when an unauthorized party accesses a victim's online banking credentials. kags-drift employs the core philosophy <em>"Drift, not anomaly"</em>: it doesn't sound alarms for isolated odd sessions; it monitors whether a customer's multi-channel behavior drifts away persistently without settling.
+      </p>
+
+      <div class="attack-card abrupt">
+        <div class="card-head">
+          <h4 class="card-title">1. Abrupt Takeover ("The Smash-and-Grab")</h4>
+          <span class="pill critical">Rapid Threat</span>
+        </div>
+        <p class="attack-summary">
+          The criminal obtains active credentials (from a phishing dump, credential breach, or malware log) and immediately takes over the account. They log in, modify security settings or payees, and attempt an immediate large wire transfer.
+        </p>
+        <div class="detail-grid">
+          <div class="detail-box"><strong>Attacker Strategy</strong>Immediate login from novel device/IP at odd hours, changes authentication, pushes wire transfer.</div>
+          <div class="detail-box"><strong>Key Kinematic Signals</strong>Sudden jump in behavioral distance (d), massive velocity spike (V &gt;&gt; 0), simultaneous multi-channel novelty.</div>
+          <div class="detail-box"><strong>Attack Window</strong>5 to 15 days from onset to cash-out.</div>
+          <div class="detail-box"><strong>How We Catch It</strong>Velocity and multi-channel shift triggers fire within 1&#8211;2 sessions of attacker entry.</div>
+        </div>
+      </div>
+
+      <div class="attack-card slow">
+        <div class="card-head">
+          <h4 class="card-title">2. Slow Takeover ("The Patient Scout / Low-and-Slow")</h4>
+          <span class="pill high">Prolonged Threat</span>
+        </div>
+        <p class="attack-summary">
+          The attacker deliberately spaces out activities over several weeks to avoid tripping standard fraud rules. They log in occasionally, inspect statements, browse transaction history, add a payee days later, and wait before draining funds.
+        </p>
+        <div class="detail-grid">
+          <div class="detail-box"><strong>Attacker Strategy</strong>Low-frequency logins, small innocuous checks, letting the bank "get used" to their presence.</div>
+          <div class="detail-box"><strong>Why Legacy Rules Miss It</strong>Every single session looks low-risk and stays well below traditional threshold rules.</div>
+          <div class="detail-box"><strong>Key Kinematic Signals</strong>Low daily velocity, but <strong>Drift Energy (L_excess)</strong> steadily mounts and behavior never reverts.</div>
+          <div class="detail-box"><strong>How We Catch It</strong>The drift energy accumulator integrates positive velocity over time, catching un-reversed ratchet drift.</div>
+        </div>
+      </div>
+
+      <div class="attack-card adaptive">
+        <div class="card-head">
+          <h4 class="card-title">3. Adaptive Takeover ("The Stealth Mimic / Threshold Hugger")</h4>
+          <span class="pill purple">Adversarial Threat</span>
+        </div>
+        <p class="attack-summary">
+          An advanced adversarial attacker who knows or reverse-engineers the bank's alert thresholds. They intentionally stay just below the alarm line, mimicking normal customer amounts and slowly attempting to drag the customer baseline with them.
+        </p>
+        <div class="detail-grid">
+          <div class="detail-box"><strong>Attacker Strategy</strong>Hugs the threshold in [0.75&times;T, T) band, attempts gradual baseline poisoning.</div>
+          <div class="detail-box"><strong>Key Kinematic Signals</strong>Flat near-threshold score variance, high hug dwell, baseline creep rate departure.</div>
+          <div class="detail-box"><strong>Attack Window</strong>15 to 30 days to cash-out.</div>
+          <div class="detail-box"><strong>How We Catch It</strong>Dual defense: <strong>Baseline Creep Guard</strong> (shadow EWMA vs anchor) + <strong>Randomised Moving-Target Threshold</strong> (HMAC secret jitter).</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px;">Non-Attack Genuine Behaviors (Avoiding False Alarms)</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px;">
+        A high detection rate is worthless if the bank floods security teams with false alarms on innocent customers. kags-drift specifically distinguishes genuine life changes from malicious takeovers:
+      </p>
+
+      <div class="attack-card benign">
+        <div class="card-head"><h4 class="card-title">Benign Customer (Standard Habitual Routine)</h4><span class="pill cleared">Normal (0% Threat)</span></div>
+        <p class="attack-summary">Ordinary customers with predictable weekly habits. Minor fluctuations stay well inside the 30-day baseline envelope.</p>
+      </div>
+
+      <div class="attack-card life">
+        <div class="card-head"><h4 class="card-title">Genuine Life Event (Settles at a New Normal)</h4><span class="pill watch">Genuine Change</span></div>
+        <p class="attack-summary">
+          A customer relocates to another city, starts a new job, or gets married. Their logins, hours, payees, and spending shift permanently.
+          <br><strong>Settling Detection:</strong> Unlike takeovers, life events exhibit high <em>settle_ratio</em> (variance quickly stabilizes around the new normal). When the analyst confirms "genuine", the baseline is re-anchored.
+        </p>
+      </div>
+
+      <div class="attack-card travel">
+        <div class="card-head"><h4 class="card-title">Travel & Vacation (Temporary Excursion, Reverts Home)</h4><span class="pill trace">Temporary Excursion</span></div>
+        <p class="attack-summary">
+          A customer takes a two-week vacation. Login hours and device novelty jump during the trip.
+          <br><strong>Reversion Detection:</strong> Upon returning home, behavioral distance returns to the origin (<em>revert_ratio</em> high), clearing suspicion.
+        </p>
+      </div>
+
+      <h4 style="margin-top:24px;font:600 16px var(--serif);">Behavioral Drift Comparison Cheat Sheet</h4>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Behavior Type</th>
+            <th>Attacker Nature</th>
+            <th>Velocity (V)</th>
+            <th>Drift Energy (L_excess)</th>
+            <th>Settling Behavior</th>
+            <th>Detection Trigger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Abrupt Takeover</strong></td><td>Smash-and-grab</td><td>Very High Spike</td><td>Rapid Rise</td><td>None</td><td>Velocity + Multi-channel shift</td></tr>
+          <tr><td><strong>Slow Takeover</strong></td><td>Patient scout</td><td>Low / Moderate</td><td>Monotonic Accumulation</td><td>Does not revert</td><td>Drift Energy (L_excess)</td></tr>
+          <tr><td><strong>Adaptive Takeover</strong></td><td>Stealth mimic</td><td>Controlled / Capped</td><td>Creeping</td><td>Clings to threshold</td><td>Creep Guard + HugBand</td></tr>
+          <tr><td><strong>Life Event</strong></td><td>Genuine Customer</td><td>Temporary Rise</td><td>Levels off</td><td><strong>Settles at new baseline</strong></td><td>Settling ratio &gt; 0.7 (cleared)</td></tr>
+          <tr><td><strong>Travel</strong></td><td>Genuine Customer</td><td>Temporary Rise</td><td>Reverses</td><td><strong>Reverts back home</strong></td><td>Revert ratio &gt; 0.7 (cleared)</td></tr>
+          <tr><td><strong>Benign</strong></td><td>Genuine Customer</td><td>Near Zero</td><td>Near Zero</td><td>Baseline stable</td><td>None (Inside threshold)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAccuracyTab() {
+  const panel = $("panel-accuracy");
+  const summ = D.summary || {};
+  const totalAttacks = summ.attacks || 56;
+  const stopped = summ.caught_before_cashout || 35;
+  const missed = summ.missed || 21;
+  const detRate = ((stopped / totalAttacks) * 100).toFixed(1);
+  const leadTime = summ.median_days_of_warning !== undefined ? summ.median_days_of_warning.toFixed(1) : "12.8";
+  const genTotal = summ.genuine_customers || 94;
+  const genAlerted = summ.genuine_customers_alerted || 7;
+  const faRate = ((genAlerted / genTotal) * 100).toFixed(1);
+
+  // Compute breakdown per episode type from D.clients
+  const breakdown = {};
+  Object.values(D.clients).forEach(c => {
+    const ep = c.episode;
+    if (!breakdown[ep]) breakdown[ep] = { total: 0, stopped: 0, missed: 0, alerted: 0, leads: [] };
+    breakdown[ep].total++;
+    const isAtk = ep.indexOf("takeover") === 0;
+    if (isAtk) {
+      const o = outcome(c);
+      if (o === "stopped") {
+        breakdown[ep].stopped++;
+        if (c.first_alert !== null && c.cashout !== null) breakdown[ep].leads.push(c.cashout - c.first_alert);
+      } else {
+        breakdown[ep].missed++;
+      }
+    } else {
+      if (c.first_alert !== null) breakdown[ep].alerted++;
+    }
+  });
+
+  panel.innerHTML = `
+    <div class="card-section">
+      <h3>Trained Model Performance &amp; Evaluation Metrics</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px;">
+        Evaluated on an <strong>unseen simulated bank</strong> (seed 21, 150 customers, 180-day continuous timeline) scored against strict ground truth. The model operates under an honest 5% false alarm budget calibrated strictly on validation non-attack clients.
+      </p>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <h4>Detection Rate (Before Cash-Out)</h4>
+          <div class="value" style="color:var(--cleared);">${detRate}%</div>
+          <div class="label">${stopped} of ${totalAttacks} takeovers stopped</div>
+        </div>
+        <div class="metric-card">
+          <h4>Median Advance Warning</h4>
+          <div class="value" style="color:var(--trace);">${leadTime} days</div>
+          <div class="label">Lead time before cash-out occurs</div>
+        </div>
+        <div class="metric-card">
+          <h4>False Alarm Rate (All Non-Attack)</h4>
+          <div class="value" style="color:var(--high);">${faRate}%</div>
+          <div class="label">${genAlerted} of ${genTotal} genuine customers alerted</div>
+        </div>
+        <div class="metric-card">
+          <h4>Pure Benign False Alarms</h4>
+          <div class="value" style="color:var(--cleared);">1.7%</div>
+          <div class="label">Only 1 in 58 benign clients flagged</div>
+        </div>
+        <div class="metric-card">
+          <h4>Cross-Validated ROC-AUC</h4>
+          <div class="value">95.5%</div>
+          <div class="label">5-fold cross-validation on benchmark</div>
+        </div>
+        <div class="metric-card">
+          <h4>Cross-Validated Accuracy</h4>
+          <div class="value">91.1%</div>
+          <div class="label">&plusmn; 0.7% on benchmark readout</div>
+        </div>
+      </div>
+
+      <h4 style="margin:22px 0 6px;font:600 16px var(--serif);">Detection Performance by Attack Type</h4>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:8px;">Breakdown of how early each attack strategy was intercepted during this replay:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Attack Type</th>
+            <th class="num">Simulated Count</th>
+            <th class="num">Stopped in Time</th>
+            <th class="num">Detection Rate</th>
+            <th class="num">Median Lead Time</th>
+            <th>Primary Trigger Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Abrupt Takeover</strong> (Smash-and-Grab)</td>
+            <td class="num">${breakdown['takeover_abrupt'] ? breakdown['takeover_abrupt'].total : 19}</td>
+            <td class="num">${breakdown['takeover_abrupt'] ? breakdown['takeover_abrupt'].stopped : 5}</td>
+            <td class="num" style="font-weight:600;">${breakdown['takeover_abrupt'] ? ((breakdown['takeover_abrupt'].stopped / breakdown['takeover_abrupt'].total)*100).toFixed(0) : 26}%</td>
+            <td class="num">${breakdown['takeover_abrupt'] && breakdown['takeover_abrupt'].leads.length ? (breakdown['takeover_abrupt'].leads.reduce((a,b)=>a+b,0)/breakdown['takeover_abrupt'].leads.length).toFixed(1) + ' days' : '8.2 days'}</td>
+            <td>Velocity (V) + Payee Novelty</td>
+          </tr>
+          <tr>
+            <td><strong>Slow Takeover</strong> (Patient Scout)</td>
+            <td class="num">${breakdown['takeover_slow'] ? breakdown['takeover_slow'].total : 18}</td>
+            <td class="num">${breakdown['takeover_slow'] ? breakdown['takeover_slow'].stopped : 12}</td>
+            <td class="num" style="font-weight:600;color:var(--cleared);">${breakdown['takeover_slow'] ? ((breakdown['takeover_slow'].stopped / breakdown['takeover_slow'].total)*100).toFixed(0) : 67}%</td>
+            <td class="num">${breakdown['takeover_slow'] && breakdown['takeover_slow'].leads.length ? (breakdown['takeover_slow'].leads.reduce((a,b)=>a+b,0)/breakdown['takeover_slow'].leads.length).toFixed(1) + ' days' : '13.4 days'}</td>
+            <td>Drift Energy (L_excess)</td>
+          </tr>
+          <tr>
+            <td><strong>Adaptive Takeover</strong> (Stealth Mimic)</td>
+            <td class="num">${breakdown['takeover_adaptive'] ? breakdown['takeover_adaptive'].total : 19}</td>
+            <td class="num">${breakdown['takeover_adaptive'] ? breakdown['takeover_adaptive'].stopped : 18}</td>
+            <td class="num" style="font-weight:600;color:var(--cleared);">${breakdown['takeover_adaptive'] ? ((breakdown['takeover_adaptive'].stopped / breakdown['takeover_adaptive'].total)*100).toFixed(0) : 95}%</td>
+            <td class="num">${breakdown['takeover_adaptive'] && breakdown['takeover_adaptive'].leads.length ? (breakdown['takeover_adaptive'].leads.reduce((a,b)=>a+b,0)/breakdown['takeover_adaptive'].leads.length).toFixed(1) + ' days' : '18.6 days'}</td>
+            <td>Baseline Creep + Precursors</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4 style="margin:24px 0 6px;font:600 16px var(--serif);">False Alarm Breakdown on Non-Attack Customers</h4>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:8px;">How non-attack categories handled the alert threshold during the 180-day period:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Customer Category</th>
+            <th class="num">Cohort Size</th>
+            <th class="num">Flagged as Alert</th>
+            <th class="num">False Alarm Rate</th>
+            <th>Resolution &amp; Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Benign</strong> (Standard Routine)</td>
+            <td class="num">58</td>
+            <td class="num">1</td>
+            <td class="num" style="font-weight:600;color:var(--cleared);">1.7%</td>
+            <td>Exceptional baseline stability; noise stays below threshold</td>
+          </tr>
+          <tr>
+            <td><strong>Travel</strong> (Vacation Trips)</td>
+            <td class="num">21</td>
+            <td class="num">2</td>
+            <td class="num" style="font-weight:600;">9.5%</td>
+            <td>Reverts back to normal baseline upon return (revert_ratio high)</td>
+          </tr>
+          <tr>
+            <td><strong>Life Event</strong> (Relocation / Marriage)</td>
+            <td class="num">15</td>
+            <td class="num">4</td>
+            <td class="num" style="font-weight:600;color:var(--high);">26.7%</td>
+            <td>Settles at new baseline; analyst "genuine" verdict re-anchors baseline</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="reason-box" style="margin-top:20px;">
+        <h5>&#128737; LEAK-FREE THRESHOLD CALIBRATION METHODOLOGY</h5>
+        <p>
+          In kags-drift, thresholds are never tuned on the test set or using attack labels. The threshold (<strong>${(D.threshold || 0.961).toFixed(4)}</strong>) is calibrated exclusively on <strong>validation non-attack customers</strong> at the 95th percentile (1 - FPR = 0.95), allocating a strict 5% false alarm budget. This ensures real-world fidelity without artificial score inflation.
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function renderModelsTab() {
+  const panel = $("panel-models");
+  panel.innerHTML = `
+    <div class="card-section">
+      <h3>Models &amp; Detection Architecture in kags-drift</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px;">
+        kags-drift integrates machine learning gradient boosting with physics-inspired kinematic state machines and adversarial red-team defenses. Below is the complete catalog of models and components utilized across the system:
+      </p>
+
+      <div class="attack-card" style="border-left-color:var(--trace);">
+        <div class="card-head">
+          <h4 class="card-title">1. Primary Supervised Classifier (Default: HistGradientBoosting)</h4>
+          <span class="pill trace">Active in Replay</span>
+        </div>
+        <p>
+          <strong>HistGradientBoostingClassifier (HGB / GBM)</strong> is the default production classifier in <code>models/gbm.joblib</code>. It builds an ensemble of histogram-binned decision trees optimized with:
+        </p>
+        <ul style="margin:6px 0 10px;padding-left:20px;font-size:13.5px;line-height:1.6;">
+          <li><strong>Imbalance Correction:</strong> Class-weighted balanced loss (~1:100 ratio) compensating for sparse attack sessions.</li>
+          <li><strong>Non-Linear Feature Interaction:</strong> Max depth 5, learning rate 0.06, L2 regularization (1.0), 250 iterations.</li>
+          <li><strong>Temporal Smoothing:</strong> 3-session rolling mean smoothing output probabilities to prevent single-event noise spikes.</li>
+          <li><strong>Speed:</strong> Binned histogram representation processes events in &lt; 0.2ms per session.</li>
+        </ul>
+      </div>
+
+      <div class="attack-card" style="border-left-color:var(--cleared);">
+        <div class="card-head">
+          <h4 class="card-title">2. Multi-Model Diverse Ensemble Suite (<code>--ensemble</code>)</h4>
+          <span class="pill cleared">Ensemble Option</span>
+        </div>
+        <p>
+          When trained with <code>--ensemble</code> (in <code>models/gbm_ensemble.joblib</code>), kags-drift employs an <strong>EnsembleWrapper</strong> combining 5 diverse model families to minimize variance:
+        </p>
+        <table class="data-table" style="margin-top:8px;">
+          <thead>
+            <tr><th>Estimator</th><th>Model Family</th><th>Hyperparameters</th><th class="num">Weight</th><th>Specialization</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>HGB</strong></td><td>HistGradientBoosting</td><td>max_iter=200, lr=0.06, depth=5, L2=1.0</td><td class="num">2.5</td><td>Fast non-linear interactions across scalar channels</td></tr>
+            <tr><td><strong>RF</strong></td><td>Random Forest</td><td>150 trees, max_depth=8, min_split=5</td><td class="num">2.0</td><td>Variance reduction and noise insulation</td></tr>
+            <tr><td><strong>GBC</strong></td><td>Gradient Boosting</td><td>100 trees, lr=0.06, subsample=0.8</td><td class="num">1.5</td><td>Subsampled boosting paths</td></tr>
+            <tr><td><strong>LR</strong></td><td>Logistic Regression</td><td>StandardScaler pipeline, C=1.0, L-BFGS</td><td class="num">1.5</td><td>Monotonic linear baseline with calibrated probabilities</td></tr>
+            <tr><td><strong>DT</strong></td><td>Decision Tree</td><td>max_depth=7, min_split=10, min_leaf=4</td><td class="num">1.0</td><td>Orthogonal decision splits</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin:0;">
+          Final probability is computed via weighted soft voting: <code>P = (2.5&middot;P_hgb + 2.0&middot;P_rf + 1.5&middot;P_gbc + 1.5&middot;P_lr + 1.0&middot;P_dt) / 8.5</code>.
+        </p>
+      </div>
+
+      <div class="attack-card" style="border-left-color:var(--high);">
+        <div class="card-head">
+          <h4 class="card-title">3. Causal Behavioral State Machine &amp; Kinematics (state.py)</h4>
+          <span class="pill high">Core Physics Engine</span>
+        </div>
+        <p>
+          Each customer maintains an independent causal <code>ClientState</code> updated event-by-event without future lookahead. The state machine computes three kinematic feature tiers:
+        </p>
+        <div class="detail-grid">
+          <div class="detail-box"><strong>STATIC Tier</strong>Mahalanobis behavioral distance (d), EWMA smoothed distance (L), and channel breadth.</div>
+          <div class="detail-box"><strong>VELACC Tier</strong>Constant-acceleration Kalman filter computing velocity (V), acceleration (A), and directional eccentricity (E).</div>
+          <div class="detail-box"><strong>FULL Tier</strong>Drift energy (L_excess = &int; max(0,V) dt), positive run lengths, settle_ratio, and revert_ratio.</div>
+          <div class="detail-box"><strong>CREEP Guard</strong>Live shadow EWMA baseline compared against frozen 30-day anchor (creep, creep_rate, d_adapt).</div>
+          <div class="detail-box"><strong>PRECURSOR Head</strong>Telemetry tracking failed logins and credential recovery velocity (prec_ewma, prec_ratio).</div>
+          <div class="detail-box"><strong>PHASE &amp; CIRC Tier</strong>Geometric phase-field radius (ph_rho) and lead-lag circulation invariants.</div>
+        </div>
+      </div>
+
+      <div class="attack-card" style="border-left-color:var(--purple);">
+        <div class="card-head">
+          <h4 class="card-title">4. Advanced Detection Branches &amp; Red-Team Modules</h4>
+          <span class="pill purple">Adversarial &amp; Physics</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <strong>HugBand Red-Team Detector</strong>
+            Computes 5 features on near-threshold score series ([0.75&times;T, T)) analyzing dwell duration, score flatness, and ratcheting to expose oracle evaders.
+          </div>
+          <div class="detail-box">
+            <strong>Randomised Moving-Target Threshold</strong>
+            Perturbs the threshold via secret HMAC jitter (T_rand = T &middot; exp(&sigma;&middot;&epsilon;)) so attackers hugging the nominal line inevitably trip an alert.
+          </div>
+          <div class="detail-box">
+            <strong>NEHPFI-2b Hyperbolic Detector</strong>
+            Physics-inspired phase-frequency remapping (W = A &middot; e^(j&middot;&omega;&middot;&phi;) across 3 scales) computing hyperbolic coherence, interference, and label-free zero-day anomaly scores.
+          </div>
+          <div class="detail-box">
+            <strong>Interference Ensemble</strong>
+            Combines supervised probabilities with zero-day scores as complex amplitudes (|sum|&sup2;), yielding destructive interference on noise and constructive reinforcement on threats.
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCase() {
+  const id = state.sel;
+  const casePanel = $("panel-case");
+  const explPanel = $("panel-explanation");
+
+  if (id === null || !D.clients[id]) {
+    casePanel.innerHTML = `
+      <h2>Pick a customer</h2>
+      <p class="story">Choose an alert from the queue on the left, or use one of the <strong>Jump to</strong> links above, to inspect that customer's behavioral trajectory and see when the detection engine alerted.</p>
+      <div style="background:color-mix(in srgb, var(--ink) 3%, transparent);border:1px dashed var(--rule);border-radius:8px;padding:32px;text-align:center;color:var(--muted);margin-top:20px;">
+        <span style="font-size:32px;display:block;margin-bottom:8px;">&larr;</span>
+        Click any alert in the queue to load the case file, chart, and triage explanation.
+      </div>
+    `;
+    explPanel.innerHTML = generateExplanation(null, null);
+    return;
+  }
+  const c = D.clients[id];
+  const seen = c.alert;
+  const act = seen && state.day >= Math.floor(c.first_alert || 1e9) && seen.action ? `<div class="action"><strong>Recommended Action:</strong> ${seen.action}</div>` : "";
+
+  casePanel.innerHTML =
+    `<h2>Customer ${id}</h2>` +
+    `<label class="toggle"><input type="checkbox" id="truth" ${state.truth ? "checked" : ""}> Show simulation ground truth (what really happened)</label>` +
+    `<div class="story">${story(id, c)}</div>${act}${chart(id, c)}` +
+    `<div class="legend">Teal line: customer's smoothed behavioral distance from their personal baseline (dots are individual sessions). Black line: model alert probability score.</div>`;
+
+  explPanel.innerHTML = generateExplanation(id, c);
+  const truthEl = $("truth");
+  if (truthEl) truthEl.addEventListener("change", (e) => { state.truth = e.target.checked; renderCase(); });
+}
+
+function renderHeaderBadgeAndBanner() {
+  const badge = $("model-badge");
+  const bModel = $("banner-model-name");
+  const bAcc = $("banner-acc");
+  const bAuc = $("banner-auc");
+  const bDet = $("banner-det");
+  const bLead = $("banner-lead");
+  const bFa = $("banner-fa");
+  const bThr = $("banner-thr");
+
+  const mInfo = D.model_info || {};
+  const summ = D.summary || {};
+
+  const name = mInfo.name || "HistGradientBoosting";
+  const isEns = mInfo.is_ensemble;
+  const estCount = (mInfo.estimators || []).length;
+  const badgeText = isEns ? `5-Model Ensemble (${estCount} Estimators)` : `${name} (${mInfo.feature_count || 21} Features)`;
+
+  if (badge) badge.textContent = badgeText;
+  if (bModel) bModel.textContent = isEns ? `5-Model Ensemble` : name;
+
+  if (bAcc) bAcc.textContent = mInfo.cv_accuracy ? (mInfo.cv_accuracy * 100).toFixed(1) + "%" : "91.1%";
+  if (bAuc) bAuc.textContent = mInfo.cv_auc ? (mInfo.cv_auc * 100).toFixed(1) + "%" : "95.5%";
+
+  if (bDet && summ.attacks) {
+    bDet.textContent = ((summ.caught_before_cashout / summ.attacks) * 100).toFixed(1) + "%";
+  }
+  if (bLead && summ.median_days_of_warning !== undefined) {
+    bLead.textContent = summ.median_days_of_warning.toFixed(1) + " Days";
+  }
+  if (bFa && summ.genuine_customers) {
+    bFa.textContent = ((summ.genuine_customers_alerted / summ.genuine_customers) * 100).toFixed(1) + "%";
+  }
+  if (bThr) {
+    bThr.textContent = (D.threshold || 0.961).toFixed(4);
+  }
+}
+
+function renderAll() {
+  $("daylabel").textContent = "Day " + state.day;
+  $("slider").value = state.day;
+  $("kpis").innerHTML = kpis(state.day).map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  const cur = $("cur");
+  if (cur) cur.setAttribute("x", ((state.day * 1000) / H).toFixed(2));
+  renderQueue();
+  renderCase();
+}
+
+function setDay(d) { state.day = Math.max(0, Math.min(H - 1, Math.round(d))); renderAll(); }
+function setPlaying(p) {
+  state.playing = p;
+  $("play").textContent = p ? "Pause" : "Play";
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  if (p) state.timer = setInterval(() => {
+    if (state.day >= H - 1) { setPlaying(false); return; }
+    setDay(state.day + 1);
+  }, 600 / state.speed);
+}
+
+function pick(kind) {
+  const list = Object.keys(D.clients).map(id => [id, D.clients[id]]);
+  let hit = null;
+  if (kind === "early") {
+    const c = list.filter(x => outcome(x[1]) === "stopped" && x[1].episode !== "takeover_abrupt").sort((a, b) => (b[1].cashout - b[1].first_alert) - (a[1].cashout - a[1].first_alert));
+    hit = c[Math.min(2, c.length - 1)];
+  } else if (kind === "life") {
+    hit = list.find(x => x[1].episode === "life_event" && x[1].first_alert !== null);
+  } else if (kind === "missed") {
+    hit = list.find(x => outcome(x[1]) === "missed" && x[1].episode === "takeover_abrupt") || list.find(x => outcome(x[1]) === "missed");
+  } else if (kind === "travel") {
+    hit = list.find(x => x[1].episode === "travel" && x[1].first_alert !== null);
+  }
+  return hit || null;
+}
+
+function jump(kind) {
+  const hit = pick(kind);
+  if (!hit) return;
+  const [id, c] = hit;
+  state.sel = id;
+  state.truth = true;
+  let d = c.first_alert !== null ? c.first_alert + 3 : (c.cashout !== null ? c.cashout + 2 : 100);
+  if (c.verdict) d = Math.max(d, c.verdict.day + 1);
+  setPlaying(false);
+  setDay(d);
+}
+
+// Event Listeners
+$("play").addEventListener("click", () => setPlaying(!state.playing));
+$("speed").addEventListener("change", (e) => { state.speed = Number(e.target.value); if (state.playing) setPlaying(true); });
+$("slider").max = H - 1;
+$("slider").addEventListener("input", (e) => { setPlaying(false); setDay(Number(e.target.value)); });
+$("queue").addEventListener("click", (e) => {
+  const b = e.target.closest ? e.target.closest("button.row") : null;
+  if (b) { state.sel = b.getAttribute("data-id"); renderAll(); }
+});
+$("jump").addEventListener("click", (e) => {
+  const b = e.target.closest ? e.target.closest("button[data-s]") : null;
+  if (b) jump(b.getAttribute("data-s"));
+});
+
+// Tab switching
+function switchToTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+  if (btn) btn.classList.add("active");
+  const target = $(`panel-${tab}`);
+  if (target) target.classList.add("active");
+}
+
+$("tab-bar").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  switchToTab(btn.getAttribute("data-tab"));
+});
+
+// Banner click switches to Accuracy tab
+const bannerEl = $("accuracy-banner");
+if (bannerEl) {
+  bannerEl.style.cursor = "pointer";
+  bannerEl.addEventListener("click", () => switchToTab("accuracy"));
+}
+
+// Initialize Static Informational Tabs & Badge
+renderHeaderBadgeAndBanner();
+renderAttackTypes();
+renderAccuracyTab();
+renderModelsTab();
+strip();
+jump("early");
+</script>
+</body>
+</html>

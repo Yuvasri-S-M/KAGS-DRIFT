@@ -1,0 +1,8 @@
+detector,detection,false_alarm,attackers,normal
+stage 1 (baseline drift),0.59375,0.0,32,58
+stage 1 (baseline drift) + randomised threshold,0.25,0.05172413793103448,32,58
+stage 2a (+hug signature only),0.59375,0.034482758620689655,32,58
+stage 2b (+channel/path/direction only),0.71875,0.017241379310344827,32,58
+"control (different features, no hug)",0.59375,0.034482758620689655,32,58
+stage 2 (hug-aware),0.6875,0.034482758620689655,32,58
+stage 2 (hug-aware) + randomised threshold,0.25,0.05172413793103448,32,58

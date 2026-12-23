@@ -1,0 +1,9 @@
+detector,detection,false_alarm_rate
+baseline (kags-drift v0.2 features),0.7222222222222222,0.029411764705882353
++ atlas (overdue-to-settle),0.6666666666666666,0.029411764705882353
++ Hawkes precursors,0.6111111111111112,0.029411764705882353
++ atlas + Hawkes,0.5555555555555556,0.029411764705882353
+Atlas overdue alarm alone (label-free),0.0,0.029411764705882353
+EWMA(distance) (label-free),0.0,0.0
+baseline + persistence (m=5),0.7222222222222222,0.029411764705882353
++ atlas + persistence (m=5),0.7222222222222222,0.0

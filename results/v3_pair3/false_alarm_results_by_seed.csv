@@ -1,0 +1,169 @@
+detector,episode,false_alarm_rate,seed
+zdist (3-session mean),benign,0.0,7
+zdist (3-session mean),life_event,0.5555555555555556,7
+zdist (3-session mean),travel,0.1428571428571428,7
+zdist (3-session mean),ALL non-attack,0.1395348837209302,7
+EWMA(distance),benign,0.0,7
+EWMA(distance),life_event,0.5555555555555556,7
+EWMA(distance),travel,0.0,7
+EWMA(distance),ALL non-attack,0.1162790697674418,7
+CUSUM(distance),benign,0.0,7
+CUSUM(distance),life_event,0.5555555555555556,7
+CUSUM(distance),travel,0.0,7
+CUSUM(distance),ALL non-attack,0.1162790697674418,7
+Rule (2 action channels),benign,0.0,7
+Rule (2 action channels),life_event,0.3333333333333333,7
+Rule (2 action channels),travel,0.5714285714285714,7
+Rule (2 action channels),ALL non-attack,0.1627906976744186,7
+IsolationForest,benign,0.0,7
+IsolationForest,life_event,0.5555555555555556,7
+IsolationForest,travel,0.2857142857142857,7
+IsolationForest,ALL non-attack,0.1627906976744186,7
+Circulation alone (label-free),benign,0.0,7
+Circulation alone (label-free),life_event,0.2222222222222222,7
+Circulation alone (label-free),travel,0.0,7
+Circulation alone (label-free),ALL non-attack,0.0465116279069767,7
+Phase-field radius alone (label-free),benign,0.0,7
+Phase-field radius alone (label-free),life_event,0.3333333333333333,7
+Phase-field radius alone (label-free),travel,0.1428571428571428,7
+Phase-field radius alone (label-free),ALL non-attack,0.0930232558139534,7
+GBM static,benign,0.0,7
+GBM static,life_event,0.4444444444444444,7
+GBM static,travel,0.4285714285714285,7
+GBM static,ALL non-attack,0.1627906976744186,7
+GBM static+vel/acc,benign,0.0,7
+GBM static+vel/acc,life_event,0.2222222222222222,7
+GBM static+vel/acc,travel,0.1428571428571428,7
+GBM static+vel/acc,ALL non-attack,0.0697674418604651,7
+GBM full kinematic,benign,0.0,7
+GBM full kinematic,life_event,0.3333333333333333,7
+GBM full kinematic,travel,0.0,7
+GBM full kinematic,ALL non-attack,0.0697674418604651,7
+GBM full + creep guard,benign,0.0,7
+GBM full + creep guard,life_event,0.2222222222222222,7
+GBM full + creep guard,travel,0.2857142857142857,7
+GBM full + creep guard,ALL non-attack,0.0930232558139534,7
+GBM + phase-field (NEHPFI),benign,0.0,7
+GBM + phase-field (NEHPFI),life_event,0.2222222222222222,7
+GBM + phase-field (NEHPFI),travel,0.4285714285714285,7
+GBM + phase-field (NEHPFI),ALL non-attack,0.1162790697674418,7
+GBM + circulation,benign,0.0,7
+GBM + circulation,life_event,0.4444444444444444,7
+GBM + circulation,travel,0.5714285714285714,7
+GBM + circulation,ALL non-attack,0.1860465116279069,7
+GBM v3 (+ phase-field + circulation),benign,0.0,7
+GBM v3 (+ phase-field + circulation),life_event,0.2222222222222222,7
+GBM v3 (+ phase-field + circulation),travel,0.1428571428571428,7
+GBM v3 (+ phase-field + circulation),ALL non-attack,0.0697674418604651,7
+zdist (3-session mean),benign,0.0,8
+zdist (3-session mean),life_event,0.25,8
+zdist (3-session mean),travel,0.0,8
+zdist (3-session mean),ALL non-attack,0.0638297872340425,8
+EWMA(distance),benign,0.0,8
+EWMA(distance),life_event,0.1666666666666666,8
+EWMA(distance),travel,0.0,8
+EWMA(distance),ALL non-attack,0.0425531914893617,8
+CUSUM(distance),benign,0.0,8
+CUSUM(distance),life_event,0.1666666666666666,8
+CUSUM(distance),travel,0.0,8
+CUSUM(distance),ALL non-attack,0.0425531914893617,8
+Rule (2 action channels),benign,0.0,8
+Rule (2 action channels),life_event,0.1666666666666666,8
+Rule (2 action channels),travel,0.2222222222222222,8
+Rule (2 action channels),ALL non-attack,0.0851063829787234,8
+IsolationForest,benign,0.0,8
+IsolationForest,life_event,0.25,8
+IsolationForest,travel,0.0,8
+IsolationForest,ALL non-attack,0.0638297872340425,8
+Circulation alone (label-free),benign,0.1153846153846153,8
+Circulation alone (label-free),life_event,0.0833333333333333,8
+Circulation alone (label-free),travel,0.1111111111111111,8
+Circulation alone (label-free),ALL non-attack,0.1063829787234042,8
+Phase-field radius alone (label-free),benign,0.0,8
+Phase-field radius alone (label-free),life_event,0.25,8
+Phase-field radius alone (label-free),travel,0.0,8
+Phase-field radius alone (label-free),ALL non-attack,0.0638297872340425,8
+GBM static,benign,0.0,8
+GBM static,life_event,0.0833333333333333,8
+GBM static,travel,0.1111111111111111,8
+GBM static,ALL non-attack,0.0425531914893617,8
+GBM static+vel/acc,benign,0.0,8
+GBM static+vel/acc,life_event,0.0,8
+GBM static+vel/acc,travel,0.0,8
+GBM static+vel/acc,ALL non-attack,0.0,8
+GBM full kinematic,benign,0.0,8
+GBM full kinematic,life_event,0.0,8
+GBM full kinematic,travel,0.1111111111111111,8
+GBM full kinematic,ALL non-attack,0.0212765957446808,8
+GBM full + creep guard,benign,0.0384615384615384,8
+GBM full + creep guard,life_event,0.1666666666666666,8
+GBM full + creep guard,travel,0.0,8
+GBM full + creep guard,ALL non-attack,0.0638297872340425,8
+GBM + phase-field (NEHPFI),benign,0.0,8
+GBM + phase-field (NEHPFI),life_event,0.1666666666666666,8
+GBM + phase-field (NEHPFI),travel,0.0,8
+GBM + phase-field (NEHPFI),ALL non-attack,0.0425531914893617,8
+GBM + circulation,benign,0.0,8
+GBM + circulation,life_event,0.0833333333333333,8
+GBM + circulation,travel,0.0,8
+GBM + circulation,ALL non-attack,0.0212765957446808,8
+GBM v3 (+ phase-field + circulation),benign,0.0,8
+GBM v3 (+ phase-field + circulation),life_event,0.25,8
+GBM v3 (+ phase-field + circulation),travel,0.3333333333333333,8
+GBM v3 (+ phase-field + circulation),ALL non-attack,0.1276595744680851,8
+zdist (3-session mean),benign,0.0,9
+zdist (3-session mean),life_event,0.1111111111111111,9
+zdist (3-session mean),travel,0.0,9
+zdist (3-session mean),ALL non-attack,0.0232558139534883,9
+EWMA(distance),benign,0.0,9
+EWMA(distance),life_event,0.1111111111111111,9
+EWMA(distance),travel,0.0,9
+EWMA(distance),ALL non-attack,0.0232558139534883,9
+CUSUM(distance),benign,0.0,9
+CUSUM(distance),life_event,0.1111111111111111,9
+CUSUM(distance),travel,0.0,9
+CUSUM(distance),ALL non-attack,0.0232558139534883,9
+Rule (2 action channels),benign,0.0,9
+Rule (2 action channels),life_event,0.1111111111111111,9
+Rule (2 action channels),travel,0.0,9
+Rule (2 action channels),ALL non-attack,0.0232558139534883,9
+IsolationForest,benign,0.0,9
+IsolationForest,life_event,0.1111111111111111,9
+IsolationForest,travel,0.0,9
+IsolationForest,ALL non-attack,0.0232558139534883,9
+Circulation alone (label-free),benign,0.08,9
+Circulation alone (label-free),life_event,0.1111111111111111,9
+Circulation alone (label-free),travel,0.2222222222222222,9
+Circulation alone (label-free),ALL non-attack,0.1162790697674418,9
+Phase-field radius alone (label-free),benign,0.0,9
+Phase-field radius alone (label-free),life_event,0.1111111111111111,9
+Phase-field radius alone (label-free),travel,0.0,9
+Phase-field radius alone (label-free),ALL non-attack,0.0232558139534883,9
+GBM static,benign,0.0,9
+GBM static,life_event,0.1111111111111111,9
+GBM static,travel,0.3333333333333333,9
+GBM static,ALL non-attack,0.0930232558139534,9
+GBM static+vel/acc,benign,0.04,9
+GBM static+vel/acc,life_event,0.0,9
+GBM static+vel/acc,travel,0.1111111111111111,9
+GBM static+vel/acc,ALL non-attack,0.0465116279069767,9
+GBM full kinematic,benign,0.04,9
+GBM full kinematic,life_event,0.3333333333333333,9
+GBM full kinematic,travel,0.1111111111111111,9
+GBM full kinematic,ALL non-attack,0.1162790697674418,9
+GBM full + creep guard,benign,0.04,9
+GBM full + creep guard,life_event,0.0,9
+GBM full + creep guard,travel,0.0,9
+GBM full + creep guard,ALL non-attack,0.0232558139534883,9
+GBM + phase-field (NEHPFI),benign,0.0,9
+GBM + phase-field (NEHPFI),life_event,0.0,9
+GBM + phase-field (NEHPFI),travel,0.0,9
+GBM + phase-field (NEHPFI),ALL non-attack,0.0,9
+GBM + circulation,benign,0.0,9
+GBM + circulation,life_event,0.0,9
+GBM + circulation,travel,0.0,9
+GBM + circulation,ALL non-attack,0.0,9
+GBM v3 (+ phase-field + circulation),benign,0.0,9
+GBM v3 (+ phase-field + circulation),life_event,0.0,9
+GBM v3 (+ phase-field + circulation),travel,0.0,9
+GBM v3 (+ phase-field + circulation),ALL non-attack,0.0,9

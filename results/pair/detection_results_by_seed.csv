@@ -1,0 +1,82 @@
+detector,episode,n,detect_before_cashout,median_delay_days,median_lead_days,seed
+zdist (3-session mean),takeover_abrupt,21,0.0,,,7
+zdist (3-session mean),takeover_adaptive,32,0.0,,,7
+zdist (3-session mean),takeover_slow,30,0.36666666666666664,17.882565302162163,2.538777801486887,7
+EWMA(distance),takeover_abrupt,21,0.0,,,7
+EWMA(distance),takeover_adaptive,32,0.0,,,7
+EWMA(distance),takeover_slow,30,0.3,17.882565302162163,1.9212665800934872,7
+CUSUM(distance),takeover_abrupt,21,0.0,,,7
+CUSUM(distance),takeover_adaptive,32,0.0,,,7
+CUSUM(distance),takeover_slow,30,0.0,,,7
+Rule (2 action channels),takeover_abrupt,21,0.0,,,7
+Rule (2 action channels),takeover_adaptive,32,0.03125,30.05307704469439,2.7350174414243895,7
+Rule (2 action channels),takeover_slow,30,0.4666666666666667,16.334338245116214,2.2840550468142524,7
+IsolationForest,takeover_abrupt,21,0.047619047619047616,2.6609837300693897,0.9309891788114015,7
+IsolationForest,takeover_adaptive,32,0.0625,32.131457032086075,3.1243806668911915,7
+IsolationForest,takeover_slow,30,0.4,15.161406535681849,3.9685799900553604,7
+GBM static,takeover_abrupt,21,0.0,,,7
+GBM static,takeover_adaptive,32,0.90625,17.373037741307627,16.75623512779164,7
+GBM static,takeover_slow,30,0.43333333333333335,9.190501383231151,9.655417024470722,7
+GBM static+vel/acc,takeover_abrupt,21,0.0,,,7
+GBM static+vel/acc,takeover_adaptive,32,0.96875,17.148247138561686,17.254055488985657,7
+GBM static+vel/acc,takeover_slow,30,0.5666666666666667,10.462481968654515,8.41462756453383,7
+GBM full kinematic,takeover_abrupt,21,0.0,,,7
+GBM full kinematic,takeover_adaptive,32,0.96875,16.394517420621085,17.783391145544158,7
+GBM full kinematic,takeover_slow,30,0.5,9.311768578398613,8.805055399291689,7
+GBM full + creep guard,takeover_abrupt,21,0.0,,,7
+GBM full + creep guard,takeover_adaptive,32,0.96875,16.154986423047404,17.254055488985657,7
+GBM full + creep guard,takeover_slow,30,0.36666666666666664,8.970195757409769,8.805055399291689,7
+zdist (3-session mean),takeover_abrupt,26,0.0,,,8
+zdist (3-session mean),takeover_adaptive,24,0.0,,,8
+zdist (3-session mean),takeover_slow,28,0.10714285714285714,15.140654089812159,0.9501526271173759,8
+EWMA(distance),takeover_abrupt,26,0.0,,,8
+EWMA(distance),takeover_adaptive,24,0.0,,,8
+EWMA(distance),takeover_slow,28,0.10714285714285714,15.67244702868976,0.4183596882397751,8
+CUSUM(distance),takeover_abrupt,26,0.0,,,8
+CUSUM(distance),takeover_adaptive,24,0.0,,,8
+CUSUM(distance),takeover_slow,28,0.0,,,8
+Rule (2 action channels),takeover_abrupt,26,0.0,,,8
+Rule (2 action channels),takeover_adaptive,24,0.08333333333333333,26.53001731515694,1.5847654457348739,8
+Rule (2 action channels),takeover_slow,28,0.25,14.950132740964449,0.9255523060247413,8
+IsolationForest,takeover_abrupt,26,0.0,,,8
+IsolationForest,takeover_adaptive,24,0.0,,,8
+IsolationForest,takeover_slow,28,0.10714285714285714,16.018512441793433,1.5738561784807672,8
+GBM static,takeover_abrupt,26,0.0,,,8
+GBM static,takeover_adaptive,24,0.8333333333333334,19.257547832771046,16.06818126131823,8
+GBM static,takeover_slow,28,0.25,10.37360996111255,6.588440220574483,8
+GBM static+vel/acc,takeover_abrupt,26,0.0,,,8
+GBM static+vel/acc,takeover_adaptive,24,1.0,17.235455414736577,16.469710342127826,8
+GBM static+vel/acc,takeover_slow,28,0.35714285714285715,11.026754573742288,7.958472214852634,8
+GBM full kinematic,takeover_abrupt,26,0.0,,,8
+GBM full kinematic,takeover_adaptive,24,1.0,16.563371267660408,16.734292302160597,8
+GBM full kinematic,takeover_slow,28,0.4642857142857143,11.660419951159582,6.774368964045237,8
+GBM full + creep guard,takeover_abrupt,26,0.0,,,8
+GBM full + creep guard,takeover_adaptive,24,1.0,16.50762342369184,16.90156858132515,8
+GBM full + creep guard,takeover_slow,28,0.5,12.95519951357575,5.400609369321458,8
+zdist (3-session mean),takeover_abrupt,26,0.0,,,9
+zdist (3-session mean),takeover_adaptive,30,0.0,,,9
+zdist (3-session mean),takeover_slow,31,0.16129032258064516,14.132258133300368,1.2840148243725906,9
+EWMA(distance),takeover_abrupt,26,0.0,,,9
+EWMA(distance),takeover_adaptive,30,0.0,,,9
+EWMA(distance),takeover_slow,31,0.0967741935483871,16.650445640412258,2.049262699283105,9
+CUSUM(distance),takeover_abrupt,26,0.0,,,9
+CUSUM(distance),takeover_adaptive,30,0.0,,,9
+CUSUM(distance),takeover_slow,31,0.0,,,9
+Rule (2 action channels),takeover_abrupt,26,0.0,,,9
+Rule (2 action channels),takeover_adaptive,30,0.03333333333333333,36.072897606877206,2.1796097658903477,9
+Rule (2 action channels),takeover_slow,31,0.22580645161290322,18.238964496461776,1.09081761400941,9
+IsolationForest,takeover_abrupt,26,0.038461538461538464,2.0039908660313586,0.8366893225790335,9
+IsolationForest,takeover_adaptive,30,0.03333333333333333,22.571372598864073,2.7270915002214764,9
+IsolationForest,takeover_slow,31,0.0967741935483871,15.746714583675072,2.049262699283105,9
+GBM static,takeover_abrupt,26,0.0,,,9
+GBM static,takeover_adaptive,30,0.8333333333333334,18.276070975551193,16.066338202106806,9
+GBM static,takeover_slow,31,0.3225806451612903,10.808807572163573,8.443896634108633,9
+GBM static+vel/acc,takeover_abrupt,26,0.0,,,9
+GBM static+vel/acc,takeover_adaptive,30,0.9666666666666667,20.181713622009624,16.10625647018324,9
+GBM static+vel/acc,takeover_slow,31,0.41935483870967744,11.635546769093594,8.462269095818158,9
+GBM full kinematic,takeover_abrupt,26,0.0,,,9
+GBM full kinematic,takeover_adaptive,30,0.9666666666666667,18.039454057966466,16.759256737977296,9
+GBM full kinematic,takeover_slow,31,0.45161290322580644,11.833245342451086,6.218222575311344,9
+GBM full + creep guard,takeover_abrupt,26,0.0,,,9
+GBM full + creep guard,takeover_adaptive,30,1.0,15.546393445231402,18.352636160849457,9
+GBM full + creep guard,takeover_slow,31,0.4838709677419355,12.642402670306367,8.71700708247866,9

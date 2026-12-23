@@ -1,0 +1,41 @@
+detector,episode,mean,std
+CUSUM(distance),ALL non-attack,0.049825174825174824,0.022410453892369293
+CUSUM(distance),benign,0.0,0.0
+CUSUM(distance),life_event,0.2062562562562563,0.10258896610961099
+CUSUM(distance),travel,0.0,0.0
+EWMA(distance),ALL non-attack,0.07078962703962705,0.010324753014727406
+EWMA(distance),benign,0.0,0.0
+EWMA(distance),life_event,0.29304304304304307,0.06546758911433707
+EWMA(distance),travel,0.0,0.0
+GBM full + creep guard,ALL non-attack,0.054312354312354316,0.014532355436955078
+GBM full + creep guard,benign,0.006837786661056174,0.005921930547038741
+GBM full + creep guard,life_event,0.17467467467467468,0.09009426083105157
+GBM full + creep guard,travel,0.053418803418803416,0.046372936782501505
+GBM full + precursors + creep,ALL non-attack,0.05397241647241647,0.008828062272400593
+GBM full + precursors + creep,benign,0.00690864833906071,0.005983305897847458
+GBM full + precursors + creep,life_event,0.17232232232232234,0.033867541595709316
+GBM full + precursors + creep,travel,0.053418803418803416,0.046372936782501505
+GBM full kinematic,ALL non-attack,0.027151320901320903,0.010172632253221516
+GBM full kinematic,benign,0.0,0.0
+GBM full kinematic,life_event,0.0957957957957958,0.06169910657963937
+GBM full kinematic,travel,0.026709401709401708,0.023186468391250752
+GBM static,ALL non-attack,0.047829254079254084,0.014444009850118223
+GBM static,benign,0.0,0.0
+GBM static,life_event,0.18603603603603602,0.07196923970249544
+GBM static,travel,0.012820512820512822,0.022205779584216375
+GBM static+vel/acc,ALL non-attack,0.03112859362859363,0.016254049683339437
+GBM static+vel/acc,benign,0.0,0.0
+GBM static+vel/acc,life_event,0.109009009009009,0.07292847046968894
+GBM static+vel/acc,travel,0.026709401709401708,0.023186468391250752
+IsolationForest,ALL non-attack,0.08153651903651903,0.024558500937273273
+IsolationForest,benign,0.0,0.0
+IsolationForest,life_event,0.34094094094094096,0.12644936890451372
+IsolationForest,travel,0.0,0.0
+Rule (2 action channels),ALL non-attack,0.09003982128982128,0.03627633006759001
+Rule (2 action channels),benign,0.003401360544217687,0.00589132927744516
+Rule (2 action channels),life_event,0.3425425425425425,0.14401938210971504
+Rule (2 action channels),travel,0.04079254079254079,0.03867286718656657
+zdist (3-session mean),ALL non-attack,0.058299339549339545,0.005097492541732074
+zdist (3-session mean),benign,0.0,0.0
+zdist (3-session mean),life_event,0.24034034034034035,0.03897006303510565
+zdist (3-session mean),travel,0.0,0.0

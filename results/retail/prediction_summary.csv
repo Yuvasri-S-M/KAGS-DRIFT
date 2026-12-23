@@ -1,0 +1,7 @@
+detector,episode,warned_before_onset,median_warning_days,false_alarm_rate
+Imminent predictor (+ precursors),takeover_abrupt,0.22,1.47,0.03
+Imminent predictor (+ precursors),takeover_adaptive,0.29,1.33,0.03
+Imminent predictor (+ precursors),takeover_slow,0.34,1.37,0.03
+Imminent predictor (kinematics only),takeover_abrupt,0.0,,0.05
+Imminent predictor (kinematics only),takeover_adaptive,0.0,,0.05
+Imminent predictor (kinematics only),takeover_slow,0.01,0.76,0.05

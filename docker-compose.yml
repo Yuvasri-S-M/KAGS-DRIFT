@@ -1,0 +1,11 @@
+services:
+  kags-drift:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      KAGS_API_KEY: ${KAGS_API_KEY:-}          # set in your shell or .env to require X-API-Key
+      KAGS_STATE_PATH: /state/clients.joblib   # persists per-client state across restarts
+    volumes:
+      - kags-state:/state
+volumes:
+  kags-state:

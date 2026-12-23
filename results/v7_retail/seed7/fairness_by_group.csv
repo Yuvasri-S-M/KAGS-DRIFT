@@ -1,0 +1,9 @@
+detector,benign,life_event,travel,disparity_max_over_min
++ Hawkes precursors,0.0,0.14285714285714285,0.0,14.285714285714285
++ atlas (overdue-to-settle),0.0,0.14285714285714285,0.0,14.285714285714285
++ atlas + Hawkes,0.0,0.14285714285714285,0.0,14.285714285714285
++ atlas + persistence (m=5),0.0,0.0,0.0,0.0
+Atlas overdue alarm alone (label-free),0.0,0.14285714285714285,0.0,14.285714285714285
+EWMA(distance) (label-free),0.0,0.0,0.0,0.0
+baseline (kags-drift v0.2 features),0.0,0.14285714285714285,0.0,14.285714285714285
+baseline + persistence (m=5),0.0,0.14285714285714285,0.0,14.285714285714285

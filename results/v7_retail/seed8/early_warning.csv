@@ -1,0 +1,7 @@
+detector,episode,n,warned_before_onset,median_warning_days,false_alarm_rate
+imminent GBM baseline,takeover_abrupt,6,0.16666666666666666,0.7334956273504787,0.029411764705882353
+imminent GBM baseline,takeover_adaptive,7,0.2857142857142857,1.6477776653643446,0.029411764705882353
+imminent GBM baseline,takeover_slow,5,0.2,2.124067468875694,0.029411764705882353
+imminent GBM + Hawkes,takeover_abrupt,6,0.3333333333333333,0.5645557379215447,0.0
+imminent GBM + Hawkes,takeover_adaptive,7,0.42857142857142855,0.8499429993995449,0.0
+imminent GBM + Hawkes,takeover_slow,5,0.2,2.1439355867928214,0.0

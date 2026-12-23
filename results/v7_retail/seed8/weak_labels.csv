@@ -1,0 +1,4 @@
+training_labels,detection,false_alarm
+oracle onset labels,0.4444444444444444,0.029411764705882353
+naive window (last W days before confirmation),0.3333333333333333,0.029411764705882353
+inferred-onset window,0.3333333333333333,0.029411764705882353

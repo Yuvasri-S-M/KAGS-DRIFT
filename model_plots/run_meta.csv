@@ -1,0 +1,2 @@
+model_path,domain,threshold,n_features,clients,seed,ewma_theta,adaptive_cap,sklearn
+C:\Users\aruna\Desktop\kags-drift-v10-merged\merged2\models\gbm.joblib,retail,0.9610435493081402,21,600,7,3.4336565026632586,2.746925202130607,1.9.1

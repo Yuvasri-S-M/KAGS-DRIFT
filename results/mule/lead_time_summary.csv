@@ -1,0 +1,28 @@
+detector,episode,mean,std
+CUSUM(distance),takeover_abrupt,,
+CUSUM(distance),takeover_adaptive,,
+CUSUM(distance),takeover_slow,,
+EWMA(distance),takeover_abrupt,,
+EWMA(distance),takeover_adaptive,0.2942859904545543,
+EWMA(distance),takeover_slow,0.798562670394757,0.39712753075585494
+GBM full + creep guard,takeover_abrupt,0.9486027968718815,
+GBM full + creep guard,takeover_adaptive,4.602042523334908,1.0036729997746627
+GBM full + creep guard,takeover_slow,1.952976514444778,1.0086163723225612
+GBM full kinematic,takeover_abrupt,,
+GBM full kinematic,takeover_adaptive,4.492781690668623,1.6586862626213763
+GBM full kinematic,takeover_slow,2.134612865683554,0.44113011741187524
+GBM static,takeover_abrupt,,
+GBM static,takeover_adaptive,3.727985485456857,0.9711734125383037
+GBM static,takeover_slow,1.982702180443822,0.39287236856392677
+GBM static+vel/acc,takeover_abrupt,,
+GBM static+vel/acc,takeover_adaptive,4.449876836158663,1.4785571601864402
+GBM static+vel/acc,takeover_slow,2.879273821372879,0.4332367367204337
+IsolationForest,takeover_abrupt,0.5931796831219405,0.10666830187174853
+IsolationForest,takeover_adaptive,0.8440560729133963,0.48428906594972243
+IsolationForest,takeover_slow,0.9233461677117832,0.533467863043004
+Rule (2 action channels),takeover_abrupt,0.6826643474019995,0.07707512552266886
+Rule (2 action channels),takeover_adaptive,3.3728134652027832,2.256176682188968
+Rule (2 action channels),takeover_slow,1.9543492523891466,0.7089595487994941
+zdist (3-session mean),takeover_abrupt,0.42059490493056906,0.36195921045590723
+zdist (3-session mean),takeover_adaptive,0.2942859904545543,
+zdist (3-session mean),takeover_slow,1.4903261698876118,0.1732090904841332

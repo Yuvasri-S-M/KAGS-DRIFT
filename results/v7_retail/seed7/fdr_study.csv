@@ -1,0 +1,13 @@
+persistence_m,rule,alarms,true,false,fdp,power,benign_alarm_rate,score
+1,fixed per-person threshold (FPR 5%),7,7,0,0.0,0.3888888888888889,0.0,baseline (kags-drift v0.2 features)
+1,LORD++ online FDR 20%,0,0,0,0.0,0.0,0.0,baseline (kags-drift v0.2 features)
+1,Benjamini-Hochberg FDR 20% (offline reference),0,0,0,0.0,0.0,0.0,baseline (kags-drift v0.2 features)
+5,fixed per-person threshold (FPR 5%),5,5,0,0.0,0.2777777777777778,0.0,baseline (kags-drift v0.2 features)
+5,LORD++ online FDR 20%,0,0,0,0.0,0.0,0.0,baseline (kags-drift v0.2 features)
+5,Benjamini-Hochberg FDR 20% (offline reference),0,0,0,0.0,0.0,0.0,baseline (kags-drift v0.2 features)
+1,fixed per-person threshold (FPR 5%),8,8,0,0.0,0.4444444444444444,0.0,+ atlas (overdue-to-settle)
+1,LORD++ online FDR 20%,0,0,0,0.0,0.0,0.0,+ atlas (overdue-to-settle)
+1,Benjamini-Hochberg FDR 20% (offline reference),8,8,0,0.0,0.4444444444444444,0.0,+ atlas (overdue-to-settle)
+5,fixed per-person threshold (FPR 5%),7,7,0,0.0,0.3888888888888889,0.0,+ atlas (overdue-to-settle)
+5,LORD++ online FDR 20%,0,0,0,0.0,0.0,0.0,+ atlas (overdue-to-settle)
+5,Benjamini-Hochberg FDR 20% (offline reference),0,0,0,0.0,0.0,0.0,+ atlas (overdue-to-settle)

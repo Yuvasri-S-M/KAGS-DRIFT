@@ -1,0 +1,5 @@
+episode,n,detect_before_cashout
+takeover_abrupt,12,0.08333333333333333
+takeover_adaptive,16,1.0
+takeover_slow,16,0.6875
+ALL non-attack FA,78,0.1282051282051282

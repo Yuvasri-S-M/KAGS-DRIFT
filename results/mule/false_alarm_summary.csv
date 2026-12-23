@@ -1,0 +1,46 @@
+detector,episode,mean,std
+CUSUM(distance),ALL non-attack,0.05328277054422287,0.02599368282316766
+CUSUM(distance),atypical_stable,0.20026759107218875,0.08451309837105242
+CUSUM(distance),benign,0.0,0.0
+CUSUM(distance),life_event,0.14722222222222223,0.09730155493409441
+CUSUM(distance),travel,0.0,0.0
+EWMA(distance),ALL non-attack,0.059014410120247975,0.005220252924147845
+EWMA(distance),atypical_stable,0.036185610898254575,0.037066384931528716
+EWMA(distance),benign,0.0,0.0
+EWMA(distance),life_event,0.34722222222222227,0.06364688465216445
+EWMA(distance),travel,0.0,0.0
+GBM full + creep guard,ALL non-attack,0.03749164896900386,0.018366377446587156
+GBM full + creep guard,atypical_stable,0.0,0.0
+GBM full + creep guard,benign,0.0,0.0
+GBM full + creep guard,life_event,0.17499999999999996,0.14018836534383936
+GBM full + creep guard,travel,0.0965033356337704,0.08160660725185782
+GBM full kinematic,ALL non-attack,0.04730786105806962,0.015916609831017912
+GBM full kinematic,atypical_stable,0.0,0.0
+GBM full kinematic,benign,0.0,0.0
+GBM full kinematic,life_event,0.2555555555555556,0.15840641588203616
+GBM full kinematic,travel,0.07660455486542443,0.07198897992013957
+GBM static,ALL non-attack,0.02746491880360366,0.016731241804646135
+GBM static,atypical_stable,0.0,0.0
+GBM static,benign,0.0,0.0
+GBM static,life_event,0.13055555555555556,0.06787106512705898
+GBM static,travel,0.06613756613756613,0.07201406131648783
+GBM static+vel/acc,ALL non-attack,0.039207515481592715,0.03203895964875845
+GBM static+vel/acc,atypical_stable,0.0,0.0
+GBM static+vel/acc,benign,0.0,0.0
+GBM static+vel/acc,life_event,0.18888888888888888,0.16379469986450632
+GBM static+vel/acc,travel,0.0965033356337704,0.08160660725185782
+IsolationForest,ALL non-attack,0.04727263738776317,0.01039283419268756
+IsolationForest,atypical_stable,0.024691358024691357,0.042766686606638946
+IsolationForest,benign,0.0,0.0
+IsolationForest,life_event,0.27499999999999997,0.09013878188659971
+IsolationForest,travel,0.018518518518518517,0.032075014954979206
+Rule (2 action channels),ALL non-attack,0.05513953173803751,0.007033056173517526
+Rule (2 action channels),atypical_stable,0.10849601654199355,0.06415193251447263
+Rule (2 action channels),benign,0.0,0.0
+Rule (2 action channels),life_event,0.2111111111111111,0.0792032079410181
+Rule (2 action channels),travel,0.06475730388773866,0.02707903696110778
+zdist (3-session mean),ALL non-attack,0.06682314765034773,0.014109217929950697
+zdist (3-session mean),atypical_stable,0.03971294775892477,0.006964976367923326
+zdist (3-session mean),benign,0.0,0.0
+zdist (3-session mean),life_event,0.34722222222222227,0.06364688465216445
+zdist (3-session mean),travel,0.06613756613756613,0.07201406131648783

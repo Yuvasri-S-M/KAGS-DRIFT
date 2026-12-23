@@ -1,0 +1,7 @@
+{
+  "client_id": "c-1001",
+  "timestamp": "2026-03-04T10:15:00Z",
+  "features": {"device_novelty": 0.1, "session_hour_shift": -0.3, "nav_entropy": 0.2,
+               "payee_novelty": 0.0, "amount_level": 0.4, "auth_change": 0.0},
+  "signals": {"failed_logins": 0, "reset_requests": 1, "support_contacts": 0}
+}

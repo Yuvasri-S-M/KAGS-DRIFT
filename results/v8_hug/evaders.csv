@@ -1,0 +1,55 @@
+round,episode,cid,gamma,could_hide,stage 1 (baseline drift),stage 1 (baseline drift) + randomised threshold,stage 2 (hug-aware),stage 2 (hug-aware) + randomised threshold,stage 2a (+hug signature only),stage 2b (+channel/path/direction only),"control (different features, no hug)"
+evaders hide from stage 1,takeover_abrupt,10000,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_abrupt,10001,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_abrupt,10002,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_abrupt,10003,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_abrupt,10004,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_abrupt,10005,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_slow,11000,0.31718750000000007,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_slow,11001,1.0,True,False,False,True,False,True,True,False
+evaders hide from stage 1,takeover_slow,11002,0.36171875000000003,True,False,False,True,False,True,True,False
+evaders hide from stage 1,takeover_slow,11003,0.83671875,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_slow,11004,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_slow,11005,0.86640625,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_adaptive,12000,0.45078125,True,False,False,True,False,False,False,False
+evaders hide from stage 1,takeover_adaptive,12001,0.6140625000000001,True,False,False,True,False,True,True,False
+evaders hide from stage 1,takeover_adaptive,12002,0.5843750000000001,True,False,False,False,False,False,False,False
+evaders hide from stage 1,takeover_adaptive,12003,0.5843750000000001,True,False,False,True,True,True,True,False
+evaders hide from stage 1,takeover_adaptive,12004,0.27265625000000004,True,False,False,True,False,True,True,False
+evaders hide from stage 1,takeover_adaptive,12005,0.9703125,True,False,False,True,False,True,True,False
+evaders hide from stage 1's randomised line (nominal),takeover_abrupt,10000,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_abrupt,10001,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_abrupt,10002,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_abrupt,10003,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_abrupt,10004,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_abrupt,10005,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_slow,11000,1.0,True,True,False,True,False,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_slow,11001,1.0,True,False,False,True,False,True,True,False
+evaders hide from stage 1's randomised line (nominal),takeover_slow,11002,1.0,True,True,False,True,False,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_slow,11003,1.0,True,False,False,True,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_slow,11004,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 1's randomised line (nominal),takeover_slow,11005,1.0,True,True,True,True,True,False,True,False
+evaders hide from stage 1's randomised line (nominal),takeover_adaptive,12000,1.0,True,True,False,True,False,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_adaptive,12001,1.0,True,True,False,True,False,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_adaptive,12002,1.0,True,True,False,True,False,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_adaptive,12003,1.0,True,True,True,True,True,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_adaptive,12004,1.0,True,True,True,True,True,True,True,True
+evaders hide from stage 1's randomised line (nominal),takeover_adaptive,12005,1.0,True,False,False,True,False,True,True,False
+evaders hide from stage 2,takeover_abrupt,10000,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_abrupt,10001,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_abrupt,10002,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_abrupt,10003,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_abrupt,10004,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_abrupt,10005,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_slow,11000,0.33203125000000006,True,False,False,False,False,True,False,False
+evaders hide from stage 2,takeover_slow,11001,0.7921874999999999,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_slow,11002,0.2578125,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_slow,11003,0.6140625000000001,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_slow,11004,1.0,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_slow,11005,0.53984375,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_adaptive,12000,0.34687500000000004,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_adaptive,12001,0.5546875,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_adaptive,12002,0.5843750000000001,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_adaptive,12003,0.48046875,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_adaptive,12004,0.05,True,False,False,False,False,False,False,False
+evaders hide from stage 2,takeover_adaptive,12005,0.8070312499999999,True,False,False,False,False,False,False,False

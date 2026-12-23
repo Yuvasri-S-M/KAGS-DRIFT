@@ -1,0 +1,4 @@
+round,stage 1 (baseline drift),stage 1 (baseline drift) + randomised threshold,stage 2a (+hug signature only),stage 2b (+channel/path/direction only),"control (different features, no hug)",stage 2 (hug-aware),stage 2 (hug-aware) + randomised threshold,gamma,could_hide
+hide_from_s1,0.0,0.0,0.4444444444444444,0.3888888888888889,0.4444444444444444,0.3888888888888889,0.05555555555555555,0.9109375000000001,1.0
+hide_from_s2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.799609375,1.0
+hide_from_s2x,0.3888888888888889,0.0,0.4444444444444444,0.4444444444444444,0.4444444444444444,0.4444444444444444,0.05555555555555555,0.9983506944444444,1.0

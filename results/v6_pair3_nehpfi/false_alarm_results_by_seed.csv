@@ -1,0 +1,241 @@
+detector,episode,false_alarm_rate,seed
+zdist (3-session mean),benign,0.0,30
+zdist (3-session mean),life_event,0.2,30
+zdist (3-session mean),travel,0.1428571428571428,30
+zdist (3-session mean),ALL non-attack,0.0681818181818181,30
+EWMA(distance),benign,0.0,30
+EWMA(distance),life_event,0.2,30
+EWMA(distance),travel,0.0,30
+EWMA(distance),ALL non-attack,0.0454545454545454,30
+CUSUM(distance),benign,0.0,30
+CUSUM(distance),life_event,0.2,30
+CUSUM(distance),travel,0.0,30
+CUSUM(distance),ALL non-attack,0.0454545454545454,30
+Rule (2 action channels),benign,0.0,30
+Rule (2 action channels),life_event,0.3,30
+Rule (2 action channels),travel,0.1428571428571428,30
+Rule (2 action channels),ALL non-attack,0.0909090909090909,30
+IsolationForest,benign,0.0,30
+IsolationForest,life_event,0.2,30
+IsolationForest,travel,0.0,30
+IsolationForest,ALL non-attack,0.0454545454545454,30
+Circulation alone (label-free),benign,0.037037037037037,30
+Circulation alone (label-free),life_event,0.0,30
+Circulation alone (label-free),travel,0.1428571428571428,30
+Circulation alone (label-free),ALL non-attack,0.0454545454545454,30
+Phase-field radius alone (label-free),benign,0.0,30
+Phase-field radius alone (label-free),life_event,0.3,30
+Phase-field radius alone (label-free),travel,0.0,30
+Phase-field radius alone (label-free),ALL non-attack,0.0681818181818181,30
+NEHPFI zero-day (label-free),benign,0.0,30
+NEHPFI zero-day (label-free),life_event,0.2,30
+NEHPFI zero-day (label-free),travel,0.0,30
+NEHPFI zero-day (label-free),ALL non-attack,0.0454545454545454,30
+NEHPFI coherence alone (label-free),benign,0.1111111111111111,30
+NEHPFI coherence alone (label-free),life_event,0.3,30
+NEHPFI coherence alone (label-free),travel,0.0,30
+NEHPFI coherence alone (label-free),ALL non-attack,0.1363636363636363,30
+NEHPFI interference alone (label-free),benign,0.0,30
+NEHPFI interference alone (label-free),life_event,0.2,30
+NEHPFI interference alone (label-free),travel,0.0,30
+NEHPFI interference alone (label-free),ALL non-attack,0.0454545454545454,30
+GBM static,benign,0.0,30
+GBM static,life_event,0.1,30
+GBM static,travel,0.0,30
+GBM static,ALL non-attack,0.0227272727272727,30
+GBM static+vel/acc,benign,0.037037037037037,30
+GBM static+vel/acc,life_event,0.2,30
+GBM static+vel/acc,travel,0.0,30
+GBM static+vel/acc,ALL non-attack,0.0681818181818181,30
+GBM full kinematic,benign,0.0,30
+GBM full kinematic,life_event,0.2,30
+GBM full kinematic,travel,0.0,30
+GBM full kinematic,ALL non-attack,0.0454545454545454,30
+GBM full + creep guard,benign,0.0,30
+GBM full + creep guard,life_event,0.0,30
+GBM full + creep guard,travel,0.0,30
+GBM full + creep guard,ALL non-attack,0.0,30
+GBM + phase-field (simple),benign,0.0,30
+GBM + phase-field (simple),life_event,0.0,30
+GBM + phase-field (simple),travel,0.0,30
+GBM + phase-field (simple),ALL non-attack,0.0,30
+GBM + circulation,benign,0.0,30
+GBM + circulation,life_event,0.2,30
+GBM + circulation,travel,0.0,30
+GBM + circulation,ALL non-attack,0.0454545454545454,30
+GBM v3 (+ phase-field + circulation),benign,0.0,30
+GBM v3 (+ phase-field + circulation),life_event,0.3,30
+GBM v3 (+ phase-field + circulation),travel,0.0,30
+GBM v3 (+ phase-field + circulation),ALL non-attack,0.0681818181818181,30
+GBM + NEHPFI (KAGS x NEHPFI),benign,0.037037037037037,30
+GBM + NEHPFI (KAGS x NEHPFI),life_event,0.1,30
+GBM + NEHPFI (KAGS x NEHPFI),travel,0.0,30
+GBM + NEHPFI (KAGS x NEHPFI),ALL non-attack,0.0454545454545454,30
+GBM v3 + NEHPFI,benign,0.0,30
+GBM v3 + NEHPFI,life_event,0.3,30
+GBM v3 + NEHPFI,travel,0.0,30
+GBM v3 + NEHPFI,ALL non-attack,0.0681818181818181,30
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),benign,0.0,30
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),life_event,0.2,30
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),travel,0.1428571428571428,30
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),ALL non-attack,0.0681818181818181,30
+zdist (3-session mean),benign,0.0,31
+zdist (3-session mean),life_event,0.0909090909090909,31
+zdist (3-session mean),travel,0.0,31
+zdist (3-session mean),ALL non-attack,0.0227272727272727,31
+EWMA(distance),benign,0.0,31
+EWMA(distance),life_event,0.0,31
+EWMA(distance),travel,0.0,31
+EWMA(distance),ALL non-attack,0.0,31
+CUSUM(distance),benign,0.0,31
+CUSUM(distance),life_event,0.5454545454545454,31
+CUSUM(distance),travel,0.0,31
+CUSUM(distance),ALL non-attack,0.1363636363636363,31
+Rule (2 action channels),benign,0.0,31
+Rule (2 action channels),life_event,0.1818181818181818,31
+Rule (2 action channels),travel,0.0,31
+Rule (2 action channels),ALL non-attack,0.0454545454545454,31
+IsolationForest,benign,0.0,31
+IsolationForest,life_event,0.0909090909090909,31
+IsolationForest,travel,0.0,31
+IsolationForest,ALL non-attack,0.0227272727272727,31
+Circulation alone (label-free),benign,0.037037037037037,31
+Circulation alone (label-free),life_event,0.0,31
+Circulation alone (label-free),travel,0.0,31
+Circulation alone (label-free),ALL non-attack,0.0227272727272727,31
+Phase-field radius alone (label-free),benign,0.0,31
+Phase-field radius alone (label-free),life_event,0.1818181818181818,31
+Phase-field radius alone (label-free),travel,0.0,31
+Phase-field radius alone (label-free),ALL non-attack,0.0454545454545454,31
+NEHPFI zero-day (label-free),benign,0.0,31
+NEHPFI zero-day (label-free),life_event,0.2727272727272727,31
+NEHPFI zero-day (label-free),travel,0.0,31
+NEHPFI zero-day (label-free),ALL non-attack,0.0681818181818181,31
+NEHPFI coherence alone (label-free),benign,0.074074074074074,31
+NEHPFI coherence alone (label-free),life_event,0.0909090909090909,31
+NEHPFI coherence alone (label-free),travel,0.1666666666666666,31
+NEHPFI coherence alone (label-free),ALL non-attack,0.0909090909090909,31
+NEHPFI interference alone (label-free),benign,0.0,31
+NEHPFI interference alone (label-free),life_event,0.2727272727272727,31
+NEHPFI interference alone (label-free),travel,0.0,31
+NEHPFI interference alone (label-free),ALL non-attack,0.0681818181818181,31
+GBM static,benign,0.0,31
+GBM static,life_event,0.0909090909090909,31
+GBM static,travel,0.0,31
+GBM static,ALL non-attack,0.0227272727272727,31
+GBM static+vel/acc,benign,0.0,31
+GBM static+vel/acc,life_event,0.2727272727272727,31
+GBM static+vel/acc,travel,0.3333333333333333,31
+GBM static+vel/acc,ALL non-attack,0.1136363636363636,31
+GBM full kinematic,benign,0.0,31
+GBM full kinematic,life_event,0.0909090909090909,31
+GBM full kinematic,travel,0.3333333333333333,31
+GBM full kinematic,ALL non-attack,0.0681818181818181,31
+GBM full + creep guard,benign,0.0,31
+GBM full + creep guard,life_event,0.1818181818181818,31
+GBM full + creep guard,travel,0.1666666666666666,31
+GBM full + creep guard,ALL non-attack,0.0681818181818181,31
+GBM + phase-field (simple),benign,0.0,31
+GBM + phase-field (simple),life_event,0.2727272727272727,31
+GBM + phase-field (simple),travel,0.3333333333333333,31
+GBM + phase-field (simple),ALL non-attack,0.1136363636363636,31
+GBM + circulation,benign,0.0,31
+GBM + circulation,life_event,0.1818181818181818,31
+GBM + circulation,travel,0.3333333333333333,31
+GBM + circulation,ALL non-attack,0.0909090909090909,31
+GBM v3 (+ phase-field + circulation),benign,0.0,31
+GBM v3 (+ phase-field + circulation),life_event,0.3636363636363636,31
+GBM v3 (+ phase-field + circulation),travel,0.3333333333333333,31
+GBM v3 (+ phase-field + circulation),ALL non-attack,0.1363636363636363,31
+GBM + NEHPFI (KAGS x NEHPFI),benign,0.0,31
+GBM + NEHPFI (KAGS x NEHPFI),life_event,0.2727272727272727,31
+GBM + NEHPFI (KAGS x NEHPFI),travel,0.1666666666666666,31
+GBM + NEHPFI (KAGS x NEHPFI),ALL non-attack,0.0909090909090909,31
+GBM v3 + NEHPFI,benign,0.0,31
+GBM v3 + NEHPFI,life_event,0.2727272727272727,31
+GBM v3 + NEHPFI,travel,0.3333333333333333,31
+GBM v3 + NEHPFI,ALL non-attack,0.1136363636363636,31
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),benign,0.0,31
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),life_event,0.0909090909090909,31
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),travel,0.0,31
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),ALL non-attack,0.0227272727272727,31
+zdist (3-session mean),benign,0.0,32
+zdist (3-session mean),life_event,0.0,32
+zdist (3-session mean),travel,0.0,32
+zdist (3-session mean),ALL non-attack,0.0,32
+EWMA(distance),benign,0.0,32
+EWMA(distance),life_event,0.0,32
+EWMA(distance),travel,0.0,32
+EWMA(distance),ALL non-attack,0.0,32
+CUSUM(distance),benign,0.0,32
+CUSUM(distance),life_event,0.3333333333333333,32
+CUSUM(distance),travel,0.0,32
+CUSUM(distance),ALL non-attack,0.0666666666666666,32
+Rule (2 action channels),benign,0.0,32
+Rule (2 action channels),life_event,0.0,32
+Rule (2 action channels),travel,0.0,32
+Rule (2 action channels),ALL non-attack,0.0,32
+IsolationForest,benign,0.0,32
+IsolationForest,life_event,0.0,32
+IsolationForest,travel,0.0,32
+IsolationForest,ALL non-attack,0.0,32
+Circulation alone (label-free),benign,0.0333333333333333,32
+Circulation alone (label-free),life_event,0.2222222222222222,32
+Circulation alone (label-free),travel,0.0,32
+Circulation alone (label-free),ALL non-attack,0.0666666666666666,32
+Phase-field radius alone (label-free),benign,0.0,32
+Phase-field radius alone (label-free),life_event,0.0,32
+Phase-field radius alone (label-free),travel,0.0,32
+Phase-field radius alone (label-free),ALL non-attack,0.0,32
+NEHPFI zero-day (label-free),benign,0.0,32
+NEHPFI zero-day (label-free),life_event,0.0,32
+NEHPFI zero-day (label-free),travel,0.0,32
+NEHPFI zero-day (label-free),ALL non-attack,0.0,32
+NEHPFI coherence alone (label-free),benign,0.0333333333333333,32
+NEHPFI coherence alone (label-free),life_event,0.2222222222222222,32
+NEHPFI coherence alone (label-free),travel,0.0,32
+NEHPFI coherence alone (label-free),ALL non-attack,0.0666666666666666,32
+NEHPFI interference alone (label-free),benign,0.0,32
+NEHPFI interference alone (label-free),life_event,0.0,32
+NEHPFI interference alone (label-free),travel,0.0,32
+NEHPFI interference alone (label-free),ALL non-attack,0.0,32
+GBM static,benign,0.0,32
+GBM static,life_event,0.0,32
+GBM static,travel,0.0,32
+GBM static,ALL non-attack,0.0,32
+GBM static+vel/acc,benign,0.0,32
+GBM static+vel/acc,life_event,0.1111111111111111,32
+GBM static+vel/acc,travel,0.0,32
+GBM static+vel/acc,ALL non-attack,0.0222222222222222,32
+GBM full kinematic,benign,0.0,32
+GBM full kinematic,life_event,0.1111111111111111,32
+GBM full kinematic,travel,0.0,32
+GBM full kinematic,ALL non-attack,0.0222222222222222,32
+GBM full + creep guard,benign,0.0,32
+GBM full + creep guard,life_event,0.1111111111111111,32
+GBM full + creep guard,travel,0.0,32
+GBM full + creep guard,ALL non-attack,0.0222222222222222,32
+GBM + phase-field (simple),benign,0.0,32
+GBM + phase-field (simple),life_event,0.1111111111111111,32
+GBM + phase-field (simple),travel,0.1666666666666666,32
+GBM + phase-field (simple),ALL non-attack,0.0444444444444444,32
+GBM + circulation,benign,0.0333333333333333,32
+GBM + circulation,life_event,0.1111111111111111,32
+GBM + circulation,travel,0.1666666666666666,32
+GBM + circulation,ALL non-attack,0.0666666666666666,32
+GBM v3 (+ phase-field + circulation),benign,0.0333333333333333,32
+GBM v3 (+ phase-field + circulation),life_event,0.1111111111111111,32
+GBM v3 (+ phase-field + circulation),travel,0.0,32
+GBM v3 (+ phase-field + circulation),ALL non-attack,0.0444444444444444,32
+GBM + NEHPFI (KAGS x NEHPFI),benign,0.0,32
+GBM + NEHPFI (KAGS x NEHPFI),life_event,0.2222222222222222,32
+GBM + NEHPFI (KAGS x NEHPFI),travel,0.0,32
+GBM + NEHPFI (KAGS x NEHPFI),ALL non-attack,0.0444444444444444,32
+GBM v3 + NEHPFI,benign,0.0,32
+GBM v3 + NEHPFI,life_event,0.1111111111111111,32
+GBM v3 + NEHPFI,travel,0.0,32
+GBM v3 + NEHPFI,ALL non-attack,0.0222222222222222,32
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),benign,0.0,32
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),life_event,0.0,32
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),travel,0.0,32
+Interference ensemble (KAGS x NEHPFI GBM + zero-day),ALL non-attack,0.0,32
