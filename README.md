@@ -6,8 +6,6 @@
 
 <p align="center">A machine learning research prototype for identifying suspicious behavioural changes in banking sessions and detecting potential account takeover activity.</p>
 
-> **Note:** All evaluation uses synthetic benchmarks and public datasets. No real bank data has been used, so the results do not show how the system would perform in production.
-
 ---
 
 ## 1. Overview
