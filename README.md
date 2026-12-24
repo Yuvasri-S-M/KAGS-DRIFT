@@ -2,7 +2,8 @@
 
 ### Real-Time Behavioural Drift Detection for Banking Account Takeover
 
-<img width="1005" height="509" alt="image" src="https://github.com/user-attachments/assets/3537616e-afb6-43e4-8ae9-b460366e4c63" />
+<img width="1005" height="509" alt="image" src="https://github.com/user-attachments/assets/8f223d3e-9f81-4d48-a34c-e584e0511168" />
+
 
 <p align="center">A machine learning research prototype for identifying suspicious behavioural changes in banking sessions and detecting potential account takeover activity.</p>
 
@@ -42,13 +43,14 @@ The baseline is built during a warm-up of 30 days or at least 10 sessions.
 
 ## 4. Dashboard and Replay Analysis
 
-<img width="1005" height="599" alt="image" src="https://github.com/user-attachments/assets/13cc852e-e981-444d-b315-6ec827ed1081" />
-
+<img width="1005" height="599" alt="image" src="https://github.com/user-attachments/assets/2dfc691b-eabb-4a82-9b89-a05655f60316" />
 
 The replay streams a simulated 150-customer bank in time order. The dashboard shows case files, alert reasons, attack types, model metrics and architecture.
 
 ## 5. Model Evaluation
-<img width="1005" height="626" alt="image" src="https://github.com/user-attachments/assets/f14767b6-3b4c-45b7-9181-b56297562121" />
+
+<img width="597" height="626" alt="image" src="https://github.com/user-attachments/assets/0f6f21ec-1edf-4842-9477-5e18df374f83" />
+
 
 ## Results
 
@@ -67,13 +69,16 @@ Detected before cash-out: adaptive 16/16, slow 11/16, abrupt 1/12.
 
 ### Feature Importance
 
-<img width="481" height="279" alt="Feature importance" src="https://github.com/user-attachments/assets/953cc0ce-e803-4b7b-bfeb-7aad301c52e3" />
+<img width="481" height="279" alt="image" src="https://github.com/user-attachments/assets/bb3029da-714d-4a54-90ff-f8b2fa16c98a" />
+
 
 The strongest features in the saved model are the precursor ratio, the largest channel z-score and drift energy. Precursor signals are simulated, so their importance may not carry over to real data.
 
 ### Behavioural Drift Analysis
 
-<img width="482" height="408" alt="Behavioural drift over time" src="https://github.com/user-attachments/assets/b5d264c0-24b2-4328-92a2-9942596d1043" />
+<img width="482" height="408" alt="image" src="https://github.com/user-attachments/assets/604cd5e7-e99b-420f-84d1-0f72189deaa3" />
+
+Smoothed alert scores over time for slow takeover, adaptive takeover, life event and benign behaviour.
 
 ## 7. Trained Model Artifacts
 
