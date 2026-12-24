@@ -8,11 +8,9 @@ the monitored period. Detectors are then compared on TEST clients at that same f
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import (HistGradientBoostingClassifier, IsolationForest,
-                               RandomForestClassifier, GradientBoostingClassifier,
-                               VotingClassifier, StackingClassifier)
+                               RandomForestClassifier, GradientBoostingClassifier)
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.calibration import CalibratedClassifierCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 

@@ -8,7 +8,6 @@ the alert threshold fitted only on other people. Reported per detector:
 """
 from __future__ import annotations
 
-import json
 import os
 
 import numpy as np
@@ -17,7 +16,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
-from .cert_data import DEFAULT_DATA, DIMS
+from .cert_data import DIMS
 from .cert_lake import ensure_gold
 from .detectors import _smoothed_proba, _trail_mean, fit_gbm
 from .channels import CHAN, channel_features, fit_prototypes
@@ -247,7 +246,7 @@ def _target_metrics(df, thr, fpr):
 def cross_check(real, syn, out_dir, fpr=0.05, seed=7, extended=False, robust=False, folds=5, skip_ref=False,
                 log=print, nehpfi=False, shrink=True):
     """Train on one dataset, test on the other, in both directions, with in-domain CV as the reference."""
-    (rs, rc, rmeta), (ss, sc, smeta) = real, syn
+    (rs, rc, rmeta), (ss, sc, _smeta) = real, syn
     dom = make_domain(rmeta["dims"])
     os.makedirs(out_dir, exist_ok=True)
     ref = {}

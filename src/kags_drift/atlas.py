@@ -50,7 +50,7 @@ class BenignAtlas:
         o = np.array([e[1] for e in ex]) if ex else np.array([True])
         order = np.argsort(d)
         d, o = d[order], o[order]
-        at_risk, S, ts, ss = len(d), 1.0, [], []
+        _at_risk, S, ts, ss = len(d), 1.0, [], []
         for u in np.unique(d[o]):
             ev = int(((d == u) & o).sum())
             risk = int((d >= u).sum())

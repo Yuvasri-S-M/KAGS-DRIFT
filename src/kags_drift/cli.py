@@ -170,7 +170,6 @@ def _cert(a):
 
 
 def _cert_xcheck(a):
-    import tempfile
     from .cert_data import make_sample
     from .cert_lake import ensure_gold
     from .cert_run import cross_check

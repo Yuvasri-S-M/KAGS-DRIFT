@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from .cert_data import (ARCH, CLOUD, COUNT_COLS, DIMS, DOC, EXE, JOB, KEYS, LEAK, TOOL, WANT, load_answers,
-                        pick_release, release_label)
+                        pick_release)
 
 PIPELINE_VERSION = "3"
 DEFAULT_RANGE = (pd.Timestamp("2000-01-01"), pd.Timestamp("2035-12-31"))

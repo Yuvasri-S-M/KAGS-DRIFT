@@ -13,8 +13,6 @@ import numpy as np
 import pandas as pd
 
 from .atlas import ATLAS, BenignAtlas
-from .cashout import eval_eta, fit_eta
-from .evasion import CHAN, EVASION, HUG, PATH, EvasionModel
 from .hugging import ThresholdProximity, fuse, score_threshold
 from .detectors import _smoothed_proba, _trail_mean, evaluate, evaluate_imminent, fit_gbm
 from .features import build_features, cohort_baseline

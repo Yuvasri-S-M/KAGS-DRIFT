@@ -95,7 +95,6 @@ def _feature_importance(art) -> pd.Series:
                     wsum += float(w)
         if wsum > 0:
             return pd.Series(acc / wsum, index=cols).sort_values(ascending=False)
-    from sklearn.inspection import permutation_importance
 
     return pd.Series(dtype=float)
 

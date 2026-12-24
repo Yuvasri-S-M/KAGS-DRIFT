@@ -156,7 +156,7 @@ def infer_cultivation_start(t, innov, upto, min_seg=8):
     n = len(x)
     if n < 2 * min_seg + 2:
         return float(t[0]) if n else 0.0
-    c1, c2 = np.cumsum(x), np.cumsum(x ** 2)
+    c1, _c2 = np.cumsum(x), np.cumsum(x ** 2)
     best, bk = -np.inf, min_seg
     for k in range(min_seg, n - min_seg):
         v1, v2 = c1[k - 1] / k, (c1[-1] - c1[k - 1]) / (n - k)

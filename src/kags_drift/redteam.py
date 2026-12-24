@@ -46,7 +46,7 @@ class Pipeline:
                               baseline=None, signal_cols=[])
 
     def fit(self, sessions, clients, log=print):
-        d, seed, fpr = self.dom, self.seed, self.fpr
+        _d, seed, fpr = self.dom, self.seed, self.fpr
         feats = self._feats(sessions)
         self.protos = fit_prototypes(feats, clients, self.dims)
         feats = feats.join(channel_features(feats, self.dims, self.protos))

@@ -85,7 +85,7 @@ def run_new_account(seed, n_clients, fpr, out_dir, log):
         gen_tr = cm.index[(cm.split == "train") & (~cm.is_attack)]
         gen_val = cm.index[(cm.split == "val") & (~cm.is_attack)]
         base = FULL + CREEP
-        sc, models = {}, {}
+        sc, _models = {}, {}
         for n, c in _variants(base).items():
             sc[n] = _smoothed_proba(fit_gbm(feats, clients, c, seed), feats, c)
         sc["EWMA(distance) (label-free)"] = feats["ewma_d"]
@@ -334,6 +334,6 @@ def run_evidence(seeds=(7, 11, 13), n_clients=500, fpr=0.05, out_dir="evidence_o
     open(os.path.join(out_dir, "evidence_tables.md"), "w", encoding="utf-8").write(
         "\n\n".join(f"### {s}\n" + _md(g.drop(columns='setting')) for s, g in tab.groupby("setting", sort=False)))
     nb = write_notebook(dict(seeds=list(seeds), clients=n_clients, fpr=fpr), tab)
-    br = write_brief(tab, seeds, n_clients, os.path.join(out_dir, "attorney_brief.md"))
+    write_brief(tab, seeds, n_clients, os.path.join(out_dir, "attorney_brief.md"))
     log(f"\n[evidence] wrote evidence_pooled.csv, evidence_tables.md and attorney_brief.md in {out_dir}, and appended to {nb}")
     return tab

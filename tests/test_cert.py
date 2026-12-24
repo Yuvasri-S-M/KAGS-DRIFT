@@ -9,7 +9,7 @@ import pytest
 
 from kags_drift.cert_data import DIMS, load_answers, make_sample, pick_release
 from kags_drift.cert_lake import clean_events, ensure_gold
-from kags_drift.cert_run import PRIMARY, _split, cross_check, cross_validate, make_domain, summarize
+from kags_drift.cert_run import PRIMARY, cross_check, cross_validate, make_domain, summarize
 
 QUIET = lambda *_: None
 

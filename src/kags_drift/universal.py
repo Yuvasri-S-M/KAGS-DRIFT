@@ -25,7 +25,7 @@ from sklearn.model_selection import train_test_split
 from .cert_run import _eval, _split
 from .detectors import label_active
 from .experiment import build_benchmark, domain_features
-from .hai import (calibrate, episodes, evaluate_stream, find_files, fit_normal, make_baseline, read_hai,
+from .hai import (calibrate, evaluate_stream, find_files, fit_normal, make_baseline, read_hai,
                   sensor_groups, stream_features, to_channels)
 from .nehpfi import NH_COLS, NEHPFIRef
 from .simulate import DOMAINS

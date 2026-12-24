@@ -2,7 +2,6 @@
 import os
 import tempfile
 
-import pytest
 
 
 def test_cert2bank_smoke():

@@ -68,7 +68,6 @@ class ExtState:
 
     def update(self, t, Z, record=False):
         Z = np.asarray(Z, float)
-        out = {}
         if self.zprev is None:
             self.zprev, self.t_prev = Z.copy(), t
             return self._features(None, None, None)

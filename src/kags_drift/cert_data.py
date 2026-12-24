@@ -152,7 +152,7 @@ def make_sample(out, n_users=120, n_days=240, insider_frac=0.1, seed=0, hard=Tru
     rng = np.random.default_rng(seed)
     os.makedirs(os.path.join(out, "answers"), exist_ok=True)
     start = pd.Timestamp("2010-01-04")
-    users = [f"{a}{b:04d}" for a, b in zip(rng.choice(list("ABCDEFGH"), n_users) + "XY", range(1000, 1000 + n_users))]
+    users = [f"{a}XY{b:04d}" for a, b in zip(rng.choice(list("ABCDEFGH"), n_users), range(1000, 1000 + n_users))]
     n_ins = max(int(insider_frac * n_users), 4)
     ins = {u: dict(scn=int(rng.integers(1, 4)), s=int(rng.integers(min(80, n_days // 3), max(n_days - 50, n_days // 3 + 1))), L=int(rng.integers(15, 30)),
                    k=float(rng.uniform(0.12, 0.8)) if hard else 1.0)

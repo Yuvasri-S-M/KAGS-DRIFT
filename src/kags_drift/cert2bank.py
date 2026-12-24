@@ -8,9 +8,8 @@ and run the oracle evader study to measure threshold-hugging detection.
 from __future__ import annotations
 
 import os
-import pickle
 from dataclasses import dataclass
-from typing import Callable, Optional
+from typing import Callable
 
 import numpy as np
 import pandas as pd
@@ -23,8 +22,8 @@ from .channels import CHAN, channel_features, fit_prototypes
 from .detectors import _smoothed_proba, fit_gbm
 from .experiment import build_benchmark
 from .features import build_features
-from .hugging import HUG, HugBand, calibrate_random_T, random_flags, fuse, score_threshold
-from .redteam import Pipeline, EPISODES, calibrate_evader, evader_round, standard_eval, DETECTORS
+from .hugging import HUG, HugBand, calibrate_random_T, random_flags
+from .redteam import EPISODES, evader_round, standard_eval, DETECTORS
 from .simulate import DOMAINS
 from .state import CREEP, FULL, STATIC, VELACC
 from .universal import DS, agnostic_cols, entity_dataset, sim_dataset
@@ -77,7 +76,7 @@ def adapt_cert_to_target(cert_ds: DS, target_ds: DS, cols: list[str],
     1. Source pool: all CERT threats + target train-benign as extra negatives
     2. Self-training rounds: score target train rows, add confident extremes with pseudo-labels
     """
-    rng = np.random.default_rng(seed)
+    np.random.default_rng(seed)
 
     # CERT train positives + all CERT negatives
     cert_train = cert_ds.rows[cert_ds.rows.client_id.isin(
@@ -200,12 +199,12 @@ class BankHug:
     def fit(self, sessions, clients, adapted_model: HistGradientBoostingClassifier,
             cert_ds: DS = None, cols: list[str] = None, log=print):
         """Fit stage-2 on target train split; optionally fit s2x on CERT."""
-        d, seed, fpr = self.dom, self.seed, self.fpr
+        _d, seed, fpr = self.dom, self.seed, self.fpr
         feats = self._feats(sessions)
         self.protos = fit_prototypes(feats, clients, self.dims)
         feats = feats.join(channel_features(feats, self.dims, self.protos))
 
-        train_ids = clients.loc[clients.split == "train", "client_id"].to_numpy()
+        clients.loc[clients.split == "train", "client_id"].to_numpy()
         val_ben = clients.loc[(clients.split == "val") & ~clients.is_attack, "client_id"]
         tr_ben = clients.loc[(clients.split == "train") & ~clients.is_attack, "client_id"]
 
