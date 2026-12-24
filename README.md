@@ -113,7 +113,7 @@ The FastAPI service requires an `X-API-Key` header on `/v1` routes, which also a
 | Testing | Pytest, HTTPX |
 | Interface | HTML, CSS, JavaScript |
 
-## 12. Project Structure
+## 10. Project Structure
 
 ```text
 kags-drift/
@@ -141,7 +141,7 @@ kags-drift/
 └── README.md
 ```
 
-## 10. Installation and Setup
+## 11. Installation and Setup
 
 ### Prerequisites
 
